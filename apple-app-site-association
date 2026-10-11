@@ -6,14 +6,26 @@
         "appID": "GMLN279NL5.com.g9.guitarsolo",
         "paths": [
           "/guitarsolo",
-          "/guitarsolo/*"
+          "/guitarsolo/*",
+          "/guitarstudio",
+          "/guitarstudio/*",
+          "/guitarly",
+          "/guitarly/*",
+          "/guitarsoloist",
+          "/guitarsoloist/*"
         ]
       },
       {
         "appID": "GMLN279NL5.com.g9.guitarstudio",
         "paths": [
           "/guitarstudio",
-          "/guitarstudio/*"
+          "/guitarstudio/*",
+          "/guitarsolo",
+          "/guitarsolo/*",
+          "/guitarly",
+          "/guitarly/*",
+          "/guitarsoloist",
+          "/guitarsoloist/*"
         ]
       }
     ]

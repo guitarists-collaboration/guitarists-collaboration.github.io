@@ -163,6 +163,58 @@
             border-color: rgba(255, 255, 255, 0.25);
         }
 
+        .cross-app-section {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+        }
+
+        .cross-app-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--primary-orange);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .cross-app-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 420px) {
+            .cross-app-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-chip:hover {
+            border-color: var(--primary-orange);
+            background: rgba(255, 140, 0, 0.12);
+        }
+
         .footer-note {
             margin-top: 28px;
             font-size: 0.8rem;
@@ -179,52 +231,91 @@
         }
     </style>
     <script>
-        const APP_PACKAGE_ANDROID = "guitar.solo";
-        const SCHEME_IOS = "guitarsolo";
+        const ALL_APPS = {
+            guitarstudio: { name: "Guitar Studio", scheme: "guitarstudio", pkg: "g9.smt.guitarStudio", ios: true, android: true, path: "../guitarstudio/" },
+            guitarsolo: { name: "Guitar Solo", scheme: "guitarsolo", pkg: "guitar.solo", ios: true, android: true, path: "../guitarsolo/" },
+            guitarly: { name: "Guitarly", scheme: "guitarly", pkg: "g9.guitarly", ios: false, android: true, path: "../guitarly/" },
+            guitarsoloist: { name: "Guitar Soloist", scheme: "guitarsoloist", pkg: "g9.smt.guitarSoloist", ios: false, android: true, path: "../guitarsoloist/" }
+        };
+
+        function getMixParam() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('mix') || urlParams.get('data') || '';
+        }
+
+        function openInSpecificApp(appKey, platformOverride) {
+            const app = ALL_APPS[appKey] || ALL_APPS.guitarsolo;
+            const mix = getMixParam();
+            const isIOS = platformOverride === 'ios' || (!platformOverride && /iPhone|iPad|iPod/i.test(navigator.userAgent));
+
+            if (isIOS && app.ios) {
+                window.location.href = app.scheme + '://share' + (mix ? '?mix=' + encodeURIComponent(mix) : '');
+            } else {
+                const query = mix ? '?mix=' + encodeURIComponent(mix) : '';
+                window.location.href = 'intent://share' + query + '#Intent;scheme=' + app.scheme + ';package=' + app.pkg + ';end';
+            }
+        }
+
+        function launchApp() {
+            openInSpecificApp('guitarsolo');
+        }
+
+        async function shareCurrentPage() {
+            const mix = getMixParam();
+            const shareUrl = window.location.href;
+            const shareTitle = mix ? "Guitar Solo Shared Backing Track" : "Guitar Solo App (iOS & Android)";
+            const shareText = mix
+                ? "Check out this backing track on Guitar Solo!"
+                : "Check out Guitar Solo for CAGED & 3NPS soloing, scale exercises, and backing tracks!";
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+                    return;
+                } catch (e) {}
+            }
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                const btn = document.getElementById('share-link-btn');
+                if (btn) {
+                    const orig = btn.innerHTML;
+                    btn.innerHTML = "<span>✓ Link Copied to Clipboard!</span>";
+                    setTimeout(() => { btn.innerHTML = orig; }, 2200);
+                }
+            } catch (e) {}
+        }
 
         document.addEventListener('DOMContentLoaded', function () {
-            const urlParams = new URLSearchParams(window.location.search);
-            const mix = urlParams.get('mix');
+            const mix = getMixParam();
             const statusEl = document.getElementById('status-message');
+            const pageHeading = document.getElementById('page-heading');
+            const crossTrackBox = document.getElementById('cross-track-section');
             const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
             const isAndroid = /Android/i.test(navigator.userAgent);
 
+            document.querySelectorAll('[data-app-page]').forEach(el => {
+                const basePath = el.getAttribute('data-app-page');
+                el.href = mix ? (basePath + '?mix=' + encodeURIComponent(mix)) : basePath;
+            });
+
             if (mix) {
+                if (pageHeading) pageHeading.textContent = "Shared Backing Track";
                 if (statusEl) {
                     statusEl.classList.add('active');
-                    statusEl.innerHTML = "🎸 <strong>Custom Backing Track Received!</strong><br>Opening Guitar Solo...";
+                    statusEl.innerHTML = "🎸 <strong>Custom Backing Track Received!</strong><br>Opening in Guitar Solo, or select any of your installed Guitarly apps below.";
                 }
+                if (crossTrackBox) crossTrackBox.style.display = 'block';
 
-                if (isAndroid) {
-                    const intentUrl = 'intent://share?mix=' + encodeURIComponent(mix) + '#Intent;scheme=guitarsolo;package=' + APP_PACKAGE_ANDROID + ';end';
-                    window.location.href = intentUrl;
-                } else if (isIOS) {
-                    const iosUrl = SCHEME_IOS + '://share?mix=' + encodeURIComponent(mix);
-                    window.location.href = iosUrl;
-                } else {
-                    const iframe = document.createElement('iframe');
-                    iframe.style.display = 'none';
-                    iframe.src = SCHEME_IOS + '://share?mix=' + encodeURIComponent(mix);
-                    document.body.appendChild(iframe);
+                if (isAndroid || isIOS) {
+                    openInSpecificApp('guitarsolo');
                 }
             } else {
+                if (pageHeading) pageHeading.textContent = "Guitar Solo (iOS & Android)";
                 if (statusEl) {
-                    statusEl.innerHTML = "Welcome to Guitar Solo. Open shared track links or get the app for your device.";
+                    statusEl.innerHTML = "Welcome to <strong>Guitar Solo</strong>. Download the app for iOS or Android, share with bandmates, or open shared backing track links.";
                 }
             }
         });
-
-        function launchApp() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const mix = urlParams.get('mix') || '';
-            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-            if (isIOS) {
-                window.location.href = SCHEME_IOS + '://share?mix=' + encodeURIComponent(mix);
-            } else {
-                window.location.href = 'intent://share?mix=' + encodeURIComponent(mix) + '#Intent;scheme=guitarsolo;package=' + APP_PACKAGE_ANDROID + ';end';
-            }
-        }
     </script>
 </head>
 
@@ -235,7 +326,7 @@
             <div class="logo-text">Guitar <span>Solo</span></div>
         </div>
 
-        <h1>Shared Backing Track</h1>
+        <h1 id="page-heading">Shared Backing Track</h1>
         <p class="subtitle">CAGED & 3nps Soloing, Scale Exercises & Custom Progressions</p>
 
         <div id="status-message" class="status-box">
@@ -246,16 +337,43 @@
             <button onclick="launchApp()" class="btn btn-primary">
                 <span>▶ Open in Guitar Solo App</span>
             </button>
-            <a href="https://apps.apple.com/app/id6801060836" class="btn btn-secondary">
-                <span>🍎 Download on Apple App Store</span>
+            <a href="https://apps.apple.com/us/app/guitar-solo-backing-tracks/id6801060836" class="btn btn-secondary" target="_blank" rel="noopener">
+                <span>🍎 Download on Apple App Store (iOS)</span>
             </a>
-            <a href="https://play.google.com/store/apps/details?id=guitar.solo" class="btn btn-secondary">
+            <a href="https://play.google.com/store/apps/details?id=guitar.solo" class="btn btn-secondary" target="_blank" rel="noopener">
                 <span>🤖 Get on Google Play (Android)</span>
             </a>
+            <button id="share-link-btn" onclick="shareCurrentPage()" class="btn btn-secondary">
+                <span>🔗 Share App / Track Link</span>
+            </button>
+        </div>
+
+        <!-- Cross-App Track Opening (Active when ?mix= is present) -->
+        <div id="cross-track-section" class="cross-app-section" style="display: none;">
+            <div class="cross-app-title">Open This Track in Another App</div>
+            <div class="cross-app-grid">
+                <button onclick="openInSpecificApp('guitarsolo', 'android')" class="btn-chip">🤖 Guitar Solo (Android)</button>
+                <button onclick="openInSpecificApp('guitarsolo', 'ios')" class="btn-chip">🍎 Guitar Solo (iOS)</button>
+                <button onclick="openInSpecificApp('guitarstudio', 'android')" class="btn-chip">🤖 Guitar Studio (Android)</button>
+                <button onclick="openInSpecificApp('guitarstudio', 'ios')" class="btn-chip">🍎 Guitar Studio (iOS)</button>
+                <button onclick="openInSpecificApp('guitarly', 'android')" class="btn-chip">🤖 Guitarly (Android)</button>
+                <button onclick="openInSpecificApp('guitarsoloist', 'android')" class="btn-chip">🤖 Guitar Soloist (Android)</button>
+            </div>
+        </div>
+
+        <!-- Ecosystem App Switcher -->
+        <div class="cross-app-section">
+            <div class="cross-app-title">Switch App / Share Across Ecosystem</div>
+            <div class="cross-app-grid">
+                <a data-app-page="../guitarstudio/" href="../guitarstudio/" class="btn-chip">🎛️ Guitar Studio</a>
+                <a data-app-page="../guitarsolo/" href="../guitarsolo/" class="btn-chip">🎸 Guitar Solo</a>
+                <a data-app-page="../guitarly/" href="../guitarly/" class="btn-chip">🎵 Guitarly</a>
+                <a data-app-page="../guitarsoloist/" href="../guitarsoloist/" class="btn-chip">⚡ Guitar Soloist</a>
+            </div>
         </div>
 
         <div class="footer-note">
-            Powered by <a href="../index.html">Guitarists Collaboration</a> &copy; 2026
+            <a href="../index.html">Guitarists Collaboration Home</a> &bull; <a href="../recommended-apps.html">All Apps</a> &bull; <a href="../chord-identifier.html?app=guitarsolo">Chord Finder</a>
         </div>
     </div>
 </body>

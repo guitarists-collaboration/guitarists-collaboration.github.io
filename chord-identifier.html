@@ -744,44 +744,70 @@
 
     <!-- JS Fretboard and Chord Detection Engine -->
     <script>
-        // Target App Configuration for exporting chords and branding
+        // Target App Configuration for exporting chords and branding (4 Android apps + 2 iOS apps)
         const TARGET_APPS = {
+            guitarstudio: {
+                key: "guitarstudio",
+                name: "Guitar Studio",
+                platforms: "Android & iOS",
+                scheme: "guitarstudio",
+                iosScheme: "guitarstudio",
+                pkg: "g9.smt.guitarStudio",
+                sharePath: "guitarstudio/",
+                storeUrl: "https://play.google.com/store/apps/details?id=g9.smt.guitarStudio",
+                appStoreUrl: "https://apps.apple.com/us/app/guitar-studio-backing-tracks/id6811331524",
+                subtitle: "Interactive fretboard visualizer, built-in tuner & backing tracks."
+            },
+            guitarsolo: {
+                key: "guitarsolo",
+                name: "Guitar Solo",
+                platforms: "Android & iOS",
+                scheme: "guitarsolo",
+                iosScheme: "guitarsolo",
+                pkg: "guitar.solo",
+                sharePath: "guitarsolo/",
+                storeUrl: "https://play.google.com/store/apps/details?id=guitar.solo",
+                appStoreUrl: "https://apps.apple.com/us/app/guitar-solo-backing-tracks/id6801060836",
+                subtitle: "Interactive backing tracks and scale soloing practice."
+            },
             guitarly: {
+                key: "guitarly",
                 name: "Guitarly",
+                platforms: "Android",
                 scheme: "guitarly",
+                iosScheme: "guitarstudio",
                 pkg: "g9.guitarly",
+                sharePath: "guitarly/",
                 storeUrl: "https://play.google.com/store/apps/details?id=g9.guitarly",
+                appStoreUrl: "https://apps.apple.com/us/app/guitar-studio-backing-tracks/id6811331524",
                 subtitle: "Interactive fretboard, AI song assistant & backing tracks."
             },
             guitarsoloist: {
+                key: "guitarsoloist",
                 name: "Guitar Soloist",
+                platforms: "Android",
                 scheme: "guitarsoloist",
+                iosScheme: "guitarsolo",
                 pkg: "g9.smt.guitarSoloist",
+                sharePath: "guitarsoloist/",
                 storeUrl: "https://play.google.com/store/apps/details?id=g9.smt.guitarSoloist",
+                appStoreUrl: "https://apps.apple.com/us/app/guitar-solo-backing-tracks/id6801060836",
                 subtitle: "Master soloing, scales, and modal improvisation."
-            },
-            guitarsolo: {
-                name: "Guitar Solo",
-                scheme: "guitarsolo",
-                pkg: "guitar.solo",
-                storeUrl: "https://play.google.com/store/apps/details?id=guitar.solo",
-                appStoreUrl: "https://apps.apple.com/app/id6801060836",
-                subtitle: "Interactive backing tracks and scale soloing practice."
-            },
-            guitarstudio: {
-                name: "Guitar Studio",
-                scheme: "guitarstudio",
-                pkg: "g9.smt.guitarStudio",
-                storeUrl: "https://play.google.com/store/apps/details?id=g9.smt.guitarStudio",
-                appStoreUrl: "https://apps.apple.com/app/id6811331524",
-                subtitle: "Interactive fretboard visualizer, built-in tuner & backing tracks."
             }
         };
 
         // Determine active app from URL query param (e.g. ?app=guitarly)
         const urlParams = new URLSearchParams(window.location.search);
         const appParam = (urlParams.get("app") || "").toLowerCase().trim();
-        const activeAppConfig = TARGET_APPS[appParam] || TARGET_APPS.guitarstudio;
+        let activeAppConfig = TARGET_APPS[appParam] || TARGET_APPS.guitarstudio;
+
+        function setTargetApp(appKey) {
+            if (TARGET_APPS[appKey]) {
+                activeAppConfig = TARGET_APPS[appKey];
+                updateResults();
+                updatePromoBanner();
+            }
+        }
 
         // Note naming configuration
         const NOTES_SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
@@ -1114,6 +1140,10 @@
             });
 
             const resultDisplay = document.getElementById("result-display");
+            const appOptionsHtml = Object.values(TARGET_APPS).map(app =>
+                `<option value="${app.key}" ${app.key === activeAppConfig.key ? "selected" : ""}>${app.name} (${app.platforms})</option>`
+            ).join("");
+
             resultDisplay.innerHTML = `
                 <div class="primary-chord-display">
                     <span class="chord-name-badge">${fullName}</span>
@@ -1125,9 +1155,22 @@
                         <strong>Root:</strong> ${rootName} | 
                         <strong>Spelling:</strong> ${match.formula.intervals.map(s => getFormattedNoteName((match.root + s) % 12, match.root)).join(' - ')}
                     </div>
-                    <button class="app-export-btn" onclick="exportChordToApp('${fullName}')">
-                        <span>🎸 Practice in ${activeAppConfig.name}</span>
-                    </button>
+                    <div style="display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 8px;">
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center;">
+                            <label for="target-app-select" style="font-size: 0.8rem; color: var(--text-muted);">Target App:</label>
+                            <select id="target-app-select" onchange="setTargetApp(this.value)" style="background: rgba(255,255,255,0.06); color: var(--text-main); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 4px 8px; font-size: 0.82rem;">
+                                ${appOptionsHtml}
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+                            <button class="app-export-btn" onclick="exportChordToApp('${fullName}', false)">
+                                <span>🎸 Practice in ${activeAppConfig.name}</span>
+                            </button>
+                            <button class="app-export-btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);" onclick="exportChordToApp('${fullName}', true)">
+                                <span>🔗 Share Track Link</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             `;
 
@@ -1409,8 +1452,8 @@
             }
         }
 
-        // Export Chord configuration to Target App (Guitarly, Guitar Soloist, Guitar Solo, Guitar Studio)
-        async function exportChordToApp(chordName) {
+        // Export Chord configuration to Target App (4 Android apps + 2 iOS apps) or Share Hub
+        async function exportChordToApp(chordName, openShareHub) {
             const keyRoot = chordName.match(/^[A-G](?:#|b)?/)?.[0] || "C";
             const track = {
                 n: "Web: " + chordName,
@@ -1443,12 +1486,34 @@
                     .replace(/\//g, '_')
                     .replace(/=+$/, '');
 
-                // Fire the Android Intent URL for App Link with dynamic scheme and package
-                const intentUrl = `intent://share?mix=${base64}#Intent;scheme=${activeAppConfig.scheme};package=${activeAppConfig.pkg};end`;
-                window.location.href = intentUrl;
+                const shareHubUrl = `${activeAppConfig.sharePath}?mix=${encodeURIComponent(base64)}`;
+
+                if (openShareHub) {
+                    window.location.href = shareHubUrl;
+                    return;
+                }
+
+                const ua = navigator.userAgent || "";
+                const isAndroid = /Android/i.test(ua);
+                const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+                if (isAndroid) {
+                    const intentUrl = `intent://share?mix=${base64}#Intent;scheme=${activeAppConfig.scheme};package=${activeAppConfig.pkg};end`;
+                    window.location.href = intentUrl;
+                } else if (isIOS) {
+                    const iosScheme = activeAppConfig.iosScheme || "guitarstudio";
+                    window.location.href = `${iosScheme}://share?mix=${encodeURIComponent(base64)}`;
+                    setTimeout(() => {
+                        if (!document.hidden) {
+                            window.location.href = shareHubUrl;
+                        }
+                    }, 1800);
+                } else {
+                    window.location.href = shareHubUrl;
+                }
             } catch (e) {
                 console.error("Export failed:", e);
-                window.location.href = activeAppConfig.storeUrl;
+                window.location.href = activeAppConfig.sharePath || activeAppConfig.storeUrl;
             }
         }
 
@@ -1489,8 +1554,8 @@
         <div class="app-promo-content">
             <span class="app-promo-icon">🎸</span>
             <div class="app-promo-text">
-                <h4 id="app-promo-title">Guitar Studio for Android</h4>
-                <p id="app-promo-subtitle">Interactive fretboard visualizer, drum radar & backing tracks.</p>
+                <h4 id="app-promo-title">Guitar Studio</h4>
+                <p id="app-promo-subtitle">Interactive fretboard visualizer, built-in tuner & backing tracks.</p>
             </div>
         </div>
         <div class="app-promo-actions">
@@ -1500,8 +1565,7 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Update banner branding dynamically
+        function updatePromoBanner() {
             const promoTitle = document.getElementById('app-promo-title');
             const promoSubtitle = document.getElementById('app-promo-subtitle');
             const promoLink = document.getElementById('app-promo-link');
@@ -1514,7 +1578,13 @@
                 promoSubtitle.textContent = activeAppConfig.subtitle;
                 promoLink.href = isIOS ? (activeAppConfig.appStoreUrl || activeAppConfig.storeUrl) : activeAppConfig.storeUrl;
             }
+        }
 
+        document.addEventListener('DOMContentLoaded', function() {
+            updatePromoBanner();
+
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const isAndroid = /Android/i.test(navigator.userAgent);
             const dismissKey = `dismiss_${activeAppConfig.scheme}_promo`;
             const isDismissed = localStorage.getItem(dismissKey);
             

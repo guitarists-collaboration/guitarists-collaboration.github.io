@@ -385,6 +385,16 @@
 
     <main class="container">
 
+        <!-- Dynamic Shared Track Receiver (visible when ?mix= is present) -->
+        <section class="resource-section" id="incoming-track-banner" style="display: none; border-bottom-color: var(--teal);">
+            <span class="section-label mono" style="color: #FF2EC4;">Incoming Shared Track</span>
+            <h2>Backing Track Ready to Open</h2>
+            <p>
+                A shared guitar backing track payload was detected in this link. Choose which companion app you would like to open or preview this track in:
+            </p>
+            <div class="grid-two" id="incoming-track-actions"></div>
+        </section>
+
         <!-- 1. Interactive Browser Tools -->
         <section class="resource-section" id="tools">
             <span class="section-label mono">Browser Tools</span>
@@ -403,7 +413,7 @@
                     <li>Supports standard and alternate tunings</li>
                     <li>Audio preview to hear individual strings or strum the full chord</li>
                     <li>Lists all alternative chord names and inverted bass note interpretations</li>
-                    <li>Direct export link to open the chord into the companion mobile app</li>
+                    <li>Direct export link to open the chord into any of our 4 Android or 2 iOS companion apps</li>
                 </ul>
                 <a href="chord-identifier.html" class="action-link">
                     Launch Chord Identifier Tool &rarr;
@@ -416,22 +426,25 @@
             <span class="section-label mono">Reference Specification</span>
             <h2>Open Track Sharing Format</h2>
             <p>
-                Shared backing tracks generated within our apps are completely self-contained. Rather than relying on cloud accounts or central databases, all chord sequences, tempo markers, and rhythm assignments are compressed into URL parameters.
+                Shared backing tracks generated within our apps are completely self-contained and cross-compatible across our entire suite—<strong>Guitar Studio</strong> (Android &amp; iOS), <strong>Guitar Solo</strong> (Android &amp; iOS), <strong>Guitarly</strong> (Android), and <strong>Guitar Soloist</strong> (Android). Rather than relying on cloud accounts or central databases, all chord sequences, tempo markers, and rhythm assignments are compressed into URL parameters.
             </p>
 
             <div class="resource-card">
-                <span class="info-pill mono">URL Structure</span>
+                <span class="info-pill mono">URL Structure &amp; Cross-App Compatibility</span>
                 <h3>How Shared Track Links Work</h3>
                 <p>
-                    When a musician shares a track via link or QR code, the track configuration is deflated with Zlib and encoded into URL-safe Base64:
+                    When a musician shares a track via link or QR code from any of the apps, the track configuration is deflated with Zlib and encoded into URL-safe Base64 across any of the 4 app endpoints:
                 </p>
                 <div class="code-block mono">
-                    https://guitarists-collaboration.github.io/guitarstudio?mix=&lt;compressed_track_payload&gt;
+                    https://guitarists-collaboration.github.io/guitarstudio?mix=&lt;compressed_track_payload&gt;<br>
+                    https://guitarists-collaboration.github.io/guitarsolo?mix=&lt;compressed_track_payload&gt;<br>
+                    https://guitarists-collaboration.github.io/guitarly?mix=&lt;compressed_track_payload&gt;<br>
+                    https://guitarists-collaboration.github.io/guitarsoloist?mix=&lt;compressed_track_payload&gt;
                 </div>
                 <ul>
                     <li><strong>No accounts:</strong> Anyone receiving the link can open the arrangement without registering.</li>
-                    <li><strong>Universal compatibility:</strong> Opening the link on a device with Guitar Studio installed automatically loads the track into the player.</li>
-                    <li><strong>Web fallback:</strong> Opening the link on a desktop or unsupported browser directs to the track overview and installation page.</li>
+                    <li><strong>Cross-app Universal &amp; App Links:</strong> Any shared track link can be opened in <strong>Guitar Studio</strong> (Android &amp; iOS), <strong>Guitar Solo</strong> (Android &amp; iOS), <strong>Guitarly</strong> (Android), or <strong>Guitar Soloist</strong> (Android).</li>
+                    <li><strong>Web fallback &amp; App Switcher:</strong> Opening the link on a desktop or browser directs to an interactive track overview where you can switch target apps, share the link, or install any app in the ecosystem.</li>
                 </ul>
             </div>
         </section>
@@ -441,19 +454,19 @@
             <span class="section-label mono">Recommended Apps</span>
             <h2>Featured Practice Companions</h2>
             <p>
-                Both companion apps are available on <strong>Google Play</strong> and the <strong>Apple App Store</strong>. Engineered for zero friction: 100% free core features, zero subscriptions, no accounts, and complete offline capability.
+                Our suite spans <strong>4 Android apps</strong> on Google Play and <strong>2 iOS apps</strong> on the Apple App Store with full cross-app track sharing. Engineered for zero friction: 100% free core features, zero subscriptions, no accounts, and complete offline capability.
             </p>
 
             <div class="grid-two">
                 <!-- Guitar Studio Card -->
                 <div class="resource-card" style="margin-top: 0;">
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <span class="info-pill mono">Flagship Backing Partner</span>
+                        <span class="info-pill mono">Android &amp; iOS &bull; Flagship Backing Partner</span>
                         <span class="info-pill tuner-pill mono">🎯 Built-in Tuner</span>
                     </div>
                     <h3>Guitar Studio</h3>
                     <p style="font-weight: 500; color: var(--text-primary); margin-bottom: 10px;">
-                        Interactive Guitar Practice & Backing Track Partner
+                        Interactive Guitar Practice &amp; Backing Track Partner
                     </p>
                     <p>
                         Transform the way you practice, write, and master guitar! Places an animated virtual backing band, visual chord library, and scale trainer directly in your pocket. 100% free core features with zero sign-ups or trial expirations.
@@ -461,22 +474,25 @@
                     <ul>
                         <li><strong>🎯 Precision Chromatic Tuner:</strong> Fast microphone-based tuner right from the navigation menu so you're ready to jam in seconds.</li>
                         <li><strong>🥁 Virtual Band Builder:</strong> Combine drums, bass lines, and rhythmic guitar guides with tempo controls and dynamic beat visualization.</li>
-                        <li><strong>🎛️ Dual-Rhythm Panning & Studio Mixer:</strong> Layer two independent rhythm tracks with automatic stereo panning, animated VU meters, reverb & chorus.</li>
+                        <li><strong>🎛️ Dual-Rhythm Panning &amp; Studio Mixer:</strong> Layer two independent rhythm tracks with automatic stereo panning, animated VU meters, reverb &amp; chorus.</li>
                         <li><strong>🎸 Interactive Fretboard Visualizer:</strong> Display chord shapes and scale fingerings (notes, intervals, or fingers) matching active playback.</li>
                         <li><strong>🧠 AI-Powered Quick Import:</strong> Paste bar-delimited chord sequences (<code>Am | D7 | G | C</code>) directly to generate backing tracks.</li>
-                        <li><strong>🤝 Instant Share & Collaborate:</strong> Export custom progressions and backing tracks via universal web links or QR codes.</li>
+                        <li><strong>🤝 Instant Share &amp; Collaborate:</strong> Export custom progressions and backing tracks via universal web links or QR codes.</li>
                         <li><strong>🚀 Pro Upgrade (One-Time, No Subscriptions):</strong> Track embedding, focused sub-looping, drum radar display, up to 12 saved tracks.</li>
                         <li><em>Note: Focuses on backing tracks, rhythm arrangement, and tuning (does not offer scale exercises).</em></li>
                     </ul>
 
                     <div class="app-store-btns">
-                        <a href="https://apps.apple.com/app/id6811331524" class="mini-store-btn" target="_blank" rel="noopener">
+                        <a href="https://apps.apple.com/us/app/guitar-studio-backing-tracks/id6811331524" class="mini-store-btn" target="_blank" rel="noopener">
                             <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.72-.93 2.74 1.01.08 2.02-.49 2.64-1.24z"/></svg>
                             App Store
                         </a>
                         <a href="https://play.google.com/store/apps/details?id=g9.smt.guitarStudio" class="mini-store-btn" target="_blank" rel="noopener">
                             <svg viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.411 13.8533 8.082 12 8.082c-1.8533 0-3.5902.329-5.1368.8677L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
                             Google Play
+                        </a>
+                        <a href="guitarstudio/" class="mini-store-btn">
+                            🔗 Share / Open Hub
                         </a>
                     </div>
 
@@ -488,19 +504,19 @@
                 <!-- Guitar Solo Card -->
                 <div class="resource-card" style="margin-top: 0;">
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <span class="info-pill mono">Lead Soloing Trainer</span>
+                        <span class="info-pill mono">Android &amp; iOS &bull; Lead Soloing Trainer</span>
                         <span class="info-pill scale-pill mono">🎼 Scale Exercises</span>
                     </div>
                     <h3>Guitar Solo</h3>
                     <p style="font-weight: 500; color: var(--text-primary); margin-bottom: 10px;">
-                        Interactive Lead Guitar Soloing & Scale Drills
+                        Interactive Lead Guitar Soloing &amp; Scale Drills
                     </p>
                     <p>
                         Master lead soloing across every scale, mode, CAGED box, and 3-note-per-string (3NPS) framework with real-time interval degree tracking, interactive scale exercises, and dynamic chord progression looping.
                     </p>
                     <ul>
                         <li><strong>🎼 Interactive Scale Exercises:</strong> Dedicated scale and modal exercises to build fretboard speed, dexterity, and interval recall.</li>
-                        <li><strong>📐 CAGED & 3NPS Frameworks:</strong> Visualize pentatonic boxes, 7 modes, and modal connections across all 24 frets.</li>
+                        <li><strong>📐 CAGED &amp; 3NPS Frameworks:</strong> Visualize pentatonic boxes, 7 modes, and modal connections across all 24 frets.</li>
                         <li><strong>⚡ Real-Time Interval Degree Tracking:</strong> Root notes, 3rds, 5ths, and tensions light up dynamically as chord sequences progress.</li>
                         <li><strong>🔁 Chord Progression Looper:</strong> Custom backing tracks, customizable tempo, and targeted transition practice.</li>
                         <li><strong>🔊 FluidSynth Audio Engine:</strong> Low-latency multi-sampled guitars, realistic bass lines, and drum grooves.</li>
@@ -509,7 +525,7 @@
                     </ul>
 
                     <div class="app-store-btns">
-                        <a href="https://apps.apple.com/app/id6801060836" class="mini-store-btn" target="_blank" rel="noopener">
+                        <a href="https://apps.apple.com/us/app/guitar-solo-backing-tracks/id6801060836" class="mini-store-btn" target="_blank" rel="noopener">
                             <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.72-.93 2.74 1.01.08 2.02-.49 2.64-1.24z"/></svg>
                             App Store
                         </a>
@@ -517,11 +533,60 @@
                             <svg viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.411 13.8533 8.082 12 8.082c-1.8533 0-3.5902.329-5.1368.8677L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
                             Google Play
                         </a>
+                        <a href="guitarsolo/" class="mini-store-btn">
+                            🔗 Share / Open Hub
+                        </a>
                     </div>
 
                     <a href="recommended-apps.html" class="action-link">
                         View App Details &rarr;
                     </a>
+                </div>
+
+                <!-- Guitarly Card (Android) -->
+                <div class="resource-card" style="margin-top: 0;">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span class="info-pill mono">Android &bull; AI Song &amp; Backing Companion</span>
+                    </div>
+                    <h3>Guitarly</h3>
+                    <p style="font-weight: 500; color: var(--text-primary); margin-bottom: 10px;">
+                        Community Backing Tracks, Jazz/Blues Classics &amp; AI Song Assistant
+                    </p>
+                    <p>
+                        Interactive fretboard companion featuring an AI song assistant, custom chord progressions, real-time scale visualization, and instant cross-app backing track sharing.
+                    </p>
+                    <div class="app-store-btns">
+                        <a href="https://play.google.com/store/apps/details?id=g9.guitarly" class="mini-store-btn" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.411 13.8533 8.082 12 8.082c-1.8533 0-3.5902.329-5.1368.8677L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+                            Google Play
+                        </a>
+                        <a href="guitarly/" class="mini-store-btn">
+                            🔗 Share / Open Hub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Guitar Soloist Card (Android) -->
+                <div class="resource-card" style="margin-top: 0;">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span class="info-pill mono">Android &bull; Scale &amp; Modal Improvisation</span>
+                    </div>
+                    <h3>Guitar Soloist</h3>
+                    <p style="font-weight: 500; color: var(--text-primary); margin-bottom: 10px;">
+                        Lead Guitar Tuition, Mixable Backing Engine &amp; Fretboard Illumination
+                    </p>
+                    <p>
+                        Dedicated modal improvisation and scale mastery trainer with synchronized backing tracks, CAGED position mapping, and full cross-app track import and export.
+                    </p>
+                    <div class="app-store-btns">
+                        <a href="https://play.google.com/store/apps/details?id=g9.smt.guitarSoloist" class="mini-store-btn" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.411 13.8533 8.082 12 8.082c-1.8533 0-3.5902.329-5.1368.8677L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+                            Google Play
+                        </a>
+                        <a href="guitarsoloist/" class="mini-store-btn">
+                            🔗 Share / Open Hub
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -529,13 +594,13 @@
             <div class="comparison-card">
                 <h4>🎸 How Do Guitar Studio and Guitar Solo Compare?</h4>
                 <p>
-                    The two apps are very similar practice companions powered by the same high-fidelity SoundFont audio engine, virtual rhythm band, and interactive fretboard visualizer. The key difference is their specialization: <strong>Guitar Studio features an integrated precision chromatic tuner</strong> (and does not include scale exercises), while <strong>Guitar Solo specializes in interactive scale exercises and modal soloing drills</strong> (and does not include a built-in tuner). Both are available on both iOS and Android.
+                    The two apps are very similar practice companions powered by the same high-fidelity SoundFont audio engine, virtual rhythm band, and interactive fretboard visualizer. The key difference is their specialization: <strong>Guitar Studio features an integrated precision chromatic tuner</strong> (and does not include scale exercises), while <strong>Guitar Solo specializes in interactive scale exercises and modal soloing drills</strong> (and does not include a built-in tuner). Both are available on both iOS and Android, and tracks can be shared freely across all 4 Android apps and 2 iOS apps.
                 </p>
             </div>
 
             <div style="margin-top: 24px;">
                 <a href="recommended-apps.html" class="action-link">
-                    Explore All Recommended Apps & Feature Spotlight &rarr;
+                    Explore All Recommended Apps &amp; Feature Spotlight &rarr;
                 </a>
             </div>
         </section>
@@ -543,7 +608,7 @@
         <!-- 4. Lessons & Teacher Submissions -->
         <section class="resource-section" id="lessons">
             <span class="section-label mono">Collaboration</span>
-            <h2>Lesson & Tutorial Submissions</h2>
+            <h2>Lesson &amp; Tutorial Submissions</h2>
             <p>
                 If you teach guitar or publish tutorials on YouTube and would like an interactive backing track for your students, you can submit your lesson link and chord sequence. We can build the practice session and feature your lesson directly inside the app.
             </p>
@@ -571,15 +636,51 @@
             <ul class="footer-links">
                 <li><a href="chord-identifier.html">Chord Finder</a></li>
                 <li><a href="recommended-apps.html">Recommended Apps</a></li>
+                <li><a href="guitarstudio/">Guitar Studio</a></li>
+                <li><a href="guitarsolo/">Guitar Solo</a></li>
+                <li><a href="guitarly/">Guitarly</a></li>
+                <li><a href="guitarsoloist/">Guitar Soloist</a></li>
                 <li><a href="privacy.html">Privacy Policy</a></li>
-                <li><a href="https://apps.apple.com/app/id6811331524" title="Guitar Studio on Apple App Store">Guitar Studio (iOS)</a></li>
+                <li><a href="https://apps.apple.com/us/app/guitar-studio-backing-tracks/id6811331524" title="Guitar Studio on Apple App Store">Guitar Studio (iOS)</a></li>
                 <li><a href="https://play.google.com/store/apps/details?id=g9.smt.guitarStudio" title="Guitar Studio on Google Play">Guitar Studio (Android)</a></li>
-                <li><a href="https://apps.apple.com/app/id6801060836" title="Guitar Solo on Apple App Store">Guitar Solo (iOS)</a></li>
+                <li><a href="https://apps.apple.com/us/app/guitar-solo-backing-tracks/id6801060836" title="Guitar Solo on Apple App Store">Guitar Solo (iOS)</a></li>
                 <li><a href="https://play.google.com/store/apps/details?id=guitar.solo" title="Guitar Solo on Google Play">Guitar Solo (Android)</a></li>
                 <li><a href="mailto:guitarly.app@gmail.com">Contact</a></li>
             </ul>
         </div>
     </footer>
+
+    <script>
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const mix = params.get('mix');
+            if (!mix) return;
+
+            const banner = document.getElementById('incoming-track-banner');
+            const actions = document.getElementById('incoming-track-actions');
+            if (!banner || !actions) return;
+
+            const encodedMix = encodeURIComponent(mix);
+            const apps = [
+                { name: 'Guitar Studio', badge: 'Android & iOS', path: 'guitarstudio/' },
+                { name: 'Guitar Solo', badge: 'Android & iOS', path: 'guitarsolo/' },
+                { name: 'Guitarly', badge: 'Android', path: 'guitarly/' },
+                { name: 'Guitar Soloist', badge: 'Android', path: 'guitarsoloist/' }
+            ];
+
+            actions.innerHTML = apps.map(app => `
+                <div class="resource-card" style="margin-top: 0;">
+                    <span class="info-pill mono">${app.badge}</span>
+                    <h3>${app.name}</h3>
+                    <a href="${app.path}?mix=${encodedMix}" class="action-link">
+                        Open Track in ${app.name} &rarr;
+                    </a>
+                </div>
+            `).join('');
+
+            banner.style.display = 'block';
+        })();
+    </script>
 
 </body>
 </html>

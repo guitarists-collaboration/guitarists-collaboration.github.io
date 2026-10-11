@@ -1,27 +1,401 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Download Guitarly</title>
+    <title>Guitarly | Backing Tracks, Community & Chord Progressions</title>
+    <meta name="description" content="Open and play shared custom guitar backing tracks and chord progressions in Guitarly, or launch across Guitar Studio, Guitar Solo, and Guitar Soloist.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: sans-serif; text-align: center; padding: 50px; background-color: #f8f9fa; }
-        .btn { display: inline-block; padding: 15px 30px; font-size: 18px; color: white; background-color: #01875f; text-decoration: none; border-radius: 8px; margin-top: 20px; font-weight: bold; }
+        :root {
+            --bg-dark: #0b0d12;
+            --card-bg: rgba(22, 26, 36, 0.82);
+            --border-color: rgba(59, 130, 246, 0.3);
+            --primary-accent: #3b82f6;
+            --secondary-accent: #60a5fa;
+            --text-main: #f3f4f6;
+            --text-sub: #9ca3af;
+            --accent-glow: rgba(59, 130, 246, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background-image:
+                radial-gradient(circle at 50% 20%, rgba(59, 130, 246, 0.14) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(96, 165, 250, 0.08) 0%, transparent 40%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 34px 26px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-glow);
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.32);
+            padding: 8px 18px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            font-size: 1.35rem;
+        }
+
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--secondary-accent);
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.25;
+        }
+
+        p.subtitle {
+            color: var(--text-sub);
+            font-size: 0.94rem;
+            line-height: 1.5;
+            margin-bottom: 22px;
+        }
+
+        .status-box {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 22px;
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+            line-height: 1.5;
+        }
+
+        .status-box.active {
+            border-color: var(--primary-accent);
+            border-style: solid;
+            color: var(--text-main);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .cross-app-section {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+        }
+
+        .cross-app-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--secondary-accent);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .cross-app-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 420px) {
+            .cross-app-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-chip:hover {
+            border-color: var(--secondary-accent);
+            background: rgba(59, 130, 246, 0.12);
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+        }
+
+        .footer-note a {
+            color: var(--secondary-accent);
+            text-decoration: none;
+        }
+
+        .footer-note a:hover {
+            text-decoration: underline;
+        }
     </style>
     <script>
-        const APP_PACKAGE_NAME = "g9.guitarly";
-        
-        window.onload = function() {
-            window.location.href = "market://details?id=" + APP_PACKAGE_NAME;
-            setTimeout(function() {
-                window.location.href = "https://play.google.com/store/apps/details?id=" + APP_PACKAGE_NAME;
-            }, 2000);
+        const ALL_APPS = {
+            guitarstudio: { name: "Guitar Studio", scheme: "guitarstudio", pkg: "g9.smt.guitarStudio", ios: true, android: true, path: "../guitarstudio/" },
+            guitarsolo: { name: "Guitar Solo", scheme: "guitarsolo", pkg: "guitar.solo", ios: true, android: true, path: "../guitarsolo/" },
+            guitarly: { name: "Guitarly", scheme: "guitarly", pkg: "g9.guitarly", ios: false, android: true, path: "../guitarly/" },
+            guitarsoloist: { name: "Guitar Soloist", scheme: "guitarsoloist", pkg: "g9.smt.guitarSoloist", ios: false, android: true, path: "../guitarsoloist/" }
         };
+
+        function getMixParam() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('mix') || urlParams.get('data') || '';
+        }
+
+        function openInSpecificApp(appKey, platformOverride) {
+            const app = ALL_APPS[appKey] || ALL_APPS.guitarly;
+            const mix = getMixParam();
+            const isIOS = platformOverride === 'ios' || (!platformOverride && /iPhone|iPad|iPod/i.test(navigator.userAgent));
+
+            if (isIOS) {
+                const targetIosScheme = app.ios ? app.scheme : 'guitarstudio';
+                window.location.href = targetIosScheme + '://share' + (mix ? '?mix=' + encodeURIComponent(mix) : '');
+            } else {
+                const query = mix ? '?mix=' + encodeURIComponent(mix) : '';
+                window.location.href = 'intent://share' + query + '#Intent;scheme=' + app.scheme + ';package=' + app.pkg + ';end';
+            }
+        }
+
+        function launchPrimaryApp() {
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (isIOS) {
+                openInSpecificApp('guitarstudio', 'ios');
+            } else {
+                openInSpecificApp('guitarly', 'android');
+            }
+        }
+
+        async function shareCurrentPage() {
+            const mix = getMixParam();
+            const shareUrl = window.location.href;
+            const shareTitle = mix ? "Guitarly Shared Backing Track" : "Guitarly App";
+            const shareText = mix
+                ? "Check out this backing track on Guitarly!"
+                : "Check out Guitarly for interactive backing tracks, jazz/blues classics, and fretboard visualization!";
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+                    return;
+                } catch (e) {}
+            }
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                const btn = document.getElementById('share-link-btn');
+                if (btn) {
+                    const orig = btn.innerHTML;
+                    btn.innerHTML = "<span>✓ Link Copied to Clipboard!</span>";
+                    setTimeout(() => { btn.innerHTML = orig; }, 2200);
+                }
+            } catch (e) {}
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const mix = getMixParam();
+            const statusEl = document.getElementById('status-message');
+            const pageHeading = document.getElementById('page-heading');
+            const crossTrackBox = document.getElementById('cross-track-section');
+            const primaryBtnLabel = document.getElementById('primary-btn-label');
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const isAndroid = /Android/i.test(navigator.userAgent);
+
+            document.querySelectorAll('[data-app-page]').forEach(el => {
+                const basePath = el.getAttribute('data-app-page');
+                el.href = mix ? (basePath + '?mix=' + encodeURIComponent(mix)) : basePath;
+            });
+
+            if (isIOS && primaryBtnLabel) {
+                primaryBtnLabel.textContent = "▶ Open Track in Guitar Studio / Solo (iOS)";
+            }
+
+            if (mix) {
+                if (pageHeading) pageHeading.textContent = "Shared Backing Track";
+                if (statusEl) {
+                    statusEl.classList.add('active');
+                    statusEl.innerHTML = isIOS
+                        ? "🎸 <strong>Custom Backing Track Received!</strong><br>Compatible with <strong>Guitar Studio</strong> and <strong>Guitar Solo</strong> on iOS."
+                        : "🎸 <strong>Custom Backing Track Received!</strong><br>Opening in Guitarly, or choose any installed app below.";
+                }
+                if (crossTrackBox) crossTrackBox.style.display = 'block';
+
+                if (isAndroid) {
+                    openInSpecificApp('guitarly', 'android');
+                } else if (isIOS) {
+                    openInSpecificApp('guitarstudio', 'ios');
+                }
+            } else {
+                if (pageHeading) pageHeading.textContent = "Guitarly Backing Tracks";
+                if (statusEl) {
+                    statusEl.innerHTML = "Welcome to <strong>Guitarly</strong>. Get the Android app on Google Play, or use <strong>Guitar Studio</strong> / <strong>Guitar Solo</strong> on iOS.";
+                }
+            }
+        });
     </script>
 </head>
+
 <body>
-    <h2>You've been invited to use Guitarly!</h2>
-    <p>Opening Google Play Store...</p>
-    <a href="https://play.google.com/store/apps/details?id=g9.guitarly" class="btn">Get it on Google Play</a>
+    <div class="container">
+        <div class="logo-badge">
+            <span class="logo-icon">🎵</span>
+            <div class="logo-text">guitar<span>ly</span></div>
+        </div>
+
+        <h1 id="page-heading">Guitarly Backing Tracks</h1>
+        <p class="subtitle">Community Backing Tracks, Jazz/Blues Classics, YouTube Links & Track Share</p>
+
+        <div id="status-message" class="status-box">
+            Preparing Guitarly...
+        </div>
+
+        <div class="btn-group">
+            <button onclick="launchPrimaryApp()" class="btn btn-primary">
+                <span id="primary-btn-label">▶ Open in Guitarly App</span>
+            </button>
+            <a href="https://play.google.com/store/apps/details?id=g9.guitarly" class="btn btn-secondary" target="_blank" rel="noopener">
+                <span>🤖 Get Guitarly on Google Play (Android)</span>
+            </a>
+            <a href="https://apps.apple.com/us/app/guitar-studio-backing-tracks/id6811331524" class="btn btn-secondary" target="_blank" rel="noopener">
+                <span>🍎 iOS Companion: Guitar Studio on App Store</span>
+            </a>
+            <a href="https://apps.apple.com/us/app/guitar-solo-backing-tracks/id6801060836" class="btn btn-secondary" target="_blank" rel="noopener">
+                <span>🍎 iOS Companion: Guitar Solo on App Store</span>
+            </a>
+            <button id="share-link-btn" onclick="shareCurrentPage()" class="btn btn-secondary">
+                <span>🔗 Share App / Track Link</span>
+            </button>
+        </div>
+
+        <!-- Cross-App Track Opening (Active when ?mix= is present) -->
+        <div id="cross-track-section" class="cross-app-section" style="display: none;">
+            <div class="cross-app-title">Open This Track in Another App</div>
+            <div class="cross-app-grid">
+                <button onclick="openInSpecificApp('guitarly', 'android')" class="btn-chip">🤖 Guitarly (Android)</button>
+                <button onclick="openInSpecificApp('guitarstudio', 'android')" class="btn-chip">🤖 Guitar Studio (Android)</button>
+                <button onclick="openInSpecificApp('guitarsolo', 'android')" class="btn-chip">🤖 Guitar Solo (Android)</button>
+                <button onclick="openInSpecificApp('guitarsoloist', 'android')" class="btn-chip">🤖 Guitar Soloist (Android)</button>
+                <button onclick="openInSpecificApp('guitarstudio', 'ios')" class="btn-chip">🍎 Guitar Studio (iOS)</button>
+                <button onclick="openInSpecificApp('guitarsolo', 'ios')" class="btn-chip">🍎 Guitar Solo (iOS)</button>
+            </div>
+        </div>
+
+        <!-- Ecosystem App Switcher -->
+        <div class="cross-app-section">
+            <div class="cross-app-title">Switch App / Share Across Ecosystem</div>
+            <div class="cross-app-grid">
+                <a data-app-page="../guitarstudio/" href="../guitarstudio/" class="btn-chip">🎛️ Guitar Studio</a>
+                <a data-app-page="../guitarsolo/" href="../guitarsolo/" class="btn-chip">🎸 Guitar Solo</a>
+                <a data-app-page="../guitarly/" href="../guitarly/" class="btn-chip">🎵 Guitarly</a>
+                <a data-app-page="../guitarsoloist/" href="../guitarsoloist/" class="btn-chip">⚡ Guitar Soloist</a>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <a href="../index.html">Guitarists Collaboration Home</a> &bull; <a href="../recommended-apps.html">All Apps</a> &bull; <a href="../chord-identifier.html?app=guitarly">Chord Finder</a>
+        </div>
+    </div>
 </body>
+
 </html>
