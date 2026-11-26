@@ -53,6 +53,8 @@
 
     <style>
         :root {
+            color-scheme: dark;
+            accent-color: #00f5d4;
             --bg: #080c10;
             --bg-elevated: #0e141b;
             --surface: #131a23;
@@ -115,6 +117,11 @@
         button:focus-visible {
             outline: 2px solid var(--teal);
             outline-offset: 3px;
+        }
+
+        ::selection {
+            background: rgba(0, 245, 212, 0.28);
+            color: #ffffff;
         }
 
         /* Navbar */
@@ -511,9 +518,15 @@
             box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
         }
 
+        dialog.lightbox:modal {
+            overscroll-behavior: contain;
+        }
+
         dialog.lightbox::backdrop {
             background: rgba(4, 7, 10, 0.82);
             backdrop-filter: blur(8px);
+            overflow: hidden;
+            overscroll-behavior: contain;
         }
 
         .lightbox-inner {
@@ -1230,7 +1243,7 @@
     </footer>
 
     <!-- Accessible Native Dialog Lightbox -->
-    <dialog id="shot-lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <dialog id="shot-lightbox" closedby="any" class="lightbox" aria-labelledby="lightbox-title">
         <div class="lightbox-inner">
             <div class="lightbox-bar">
                 <span id="lightbox-title" class="lightbox-title">Screenshot</span>
@@ -1281,12 +1294,21 @@
             nextBtn.addEventListener('click', () => showShot(currentIndex + 1));
             closeBtn.addEventListener('click', () => dialog.close());
 
-            // Light-dismiss when clicking the backdrop outside the dialog box
-            dialog.addEventListener('click', (event) => {
-                if (event.target === dialog) {
+            // Fallback light-dismiss for browsers without native closedby support (e.g. Safari)
+            if (!('closedBy' in HTMLDialogElement.prototype)) {
+                dialog.addEventListener('click', (event) => {
+                    if (event.target !== dialog) return;
+                    const rect = dialog.getBoundingClientRect();
+                    const isDialogContent = (
+                        rect.top <= event.clientY &&
+                        event.clientY <= rect.top + rect.height &&
+                        rect.left <= event.clientX &&
+                        event.clientX <= rect.left + rect.width
+                    );
+                    if (isDialogContent) return;
                     dialog.close();
-                }
-            });
+                });
+            }
 
             dialog.addEventListener('keydown', (event) => {
                 if (event.key === 'ArrowLeft') showShot(currentIndex - 1);
