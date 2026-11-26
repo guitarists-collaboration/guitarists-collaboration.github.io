@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guitar Practice: Improvisation | Guided Guitar Lessons, Live Backing Band &amp; Quizzes</title>
+    <meta name="description" content="Learn to jam and improvise on guitar with 28 structured play-along lessons, 216+ guided sessions, a live backing band, animated 24-fret fretboard, built-in lead pedalboard, and interactive quizzes. Available on iOS (Guitar Practice) and Android (Guitarly Practice).">
+    <meta name="apple-itunes-app" content="app-id=6834034307">
+    <link rel="canonical" href="https://guitarists-collaboration.github.io/guitarpractice/">
+    <link rel="icon" type="image/png" href="images/icon.png">
+    <link rel="apple-touch-icon" href="images/icon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://guitarists-collaboration.github.io/guitarpractice/">
+    <meta property="og:title" content="Guitar Practice: Improvisation — Learn to Jam with Lessons &amp; Quizzes">
+    <meta property="og:description" content="4 courses, 28 play-along lessons, live backing band, built-in lead pedalboard, all 7 modes, and interactive quizzes. Free to start on iOS &amp; Android with no subscriptions.">
+    <meta property="og:image" content="https://guitarists-collaboration.github.io/guitarpractice/images/ipad-hero.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Guitar Practice: Improvisation — iOS &amp; Android">
+    <meta name="twitter:description" content="Master guitar improvisation with 28 guided lessons, live animated fretboard, backing band mixer, lead pedalboard, and quizzes.">
+    <meta name="twitter:image" content="https://guitarists-collaboration.github.io/guitarpractice/images/ipad-hero.jpg">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Guitar Practice: Improvisation",
+        "alternateName": "Guitarly Practice",
+        "operatingSystem": "iOS, iPadOS, Android",
+        "applicationCategory": "MusicApplication",
+        "url": "https://guitarists-collaboration.github.io/guitarpractice/",
+        "image": "https://guitarists-collaboration.github.io/guitarpractice/images/icon.png",
+        "description": "Guided guitar improvisation and theory trainer featuring 4 courses, 28 play-along lessons, 216+ interactive sessions, a live backing band mixer, built-in lead pedalboard, and quizzes.",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "downloadUrl": [
+            "https://apps.apple.com/app/id6834034307",
+            "https://play.google.com/store/apps/details?id=g9.smt.guitarly.practice"
+        ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #080c10;
+            --bg-elevated: #0e141b;
+            --surface: #131a23;
+            --surface-card: #17202b;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-teal: rgba(0, 245, 212, 0.28);
+            --teal: #00f5d4;
+            --teal-dim: #00c4aa;
+            --laser-blue: #33b5ff;
+            --amber: #f59e0b;
+            --purple: #a855f7;
+            --coral: #ef4444;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --shadow-glow: 0 0 40px rgba(0, 245, 212, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 245, 212, 0.12), transparent 65%),
+                radial-gradient(ellipse 55% 40% at 85% 25%, rgba(51, 181, 255, 0.07), transparent 60%);
+            color: var(--text-primary);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 3px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 12, 16, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 0;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 245, 212, 0.25);
+        }
+
+        .wordmark {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .wordmark .heavy {
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .wordmark .light {
+            font-weight: 300;
+            color: var(--teal);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        .nav-cta {
+            background: rgba(0, 245, 212, 0.12);
+            border: 1px solid var(--border-teal);
+            color: var(--teal) !important;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-weight: 600 !important;
+        }
+
+        .nav-cta:hover {
+            background: rgba(0, 245, 212, 0.2);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 56px 0 44px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(0, 245, 212, 0.1);
+            border: 1px solid var(--border-teal);
+            color: var(--teal);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 800;
+            max-width: 820px;
+            margin: 0 auto 18px;
+        }
+
+        .hero h1 .accent {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--laser-blue) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--text-secondary);
+            font-size: clamp(1rem, 2vw, 1.18rem);
+            max-width: 680px;
+            margin: 0 auto 30px;
+        }
+
+        .store-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00f5d4 0%, #00b4d8 100%);
+            color: #071014;
+            box-shadow: 0 8px 26px rgba(0, 245, 212, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(0, 245, 212, 0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.16);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.11);
+            border-color: var(--border-teal);
+            transform: translateY(-2px);
+        }
+
+        .hero-platform-note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 34px;
+        }
+
+        .hero-platform-note strong {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Stats Strip */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            max-width: 820px;
+            margin: 0 auto 40px;
+        }
+
+        .stat-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 12px;
+        }
+
+        .stat-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--teal);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Hero Showcase Image */
+        .hero-showcase {
+            position: relative;
+            max-width: 960px;
+            margin: 0 auto;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-teal);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), var(--shadow-glow);
+            background: #0a1014;
+        }
+
+        .hero-showcase img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Sections */
+        section {
+            padding: 68px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-header {
+            max-width: 720px;
+            margin-bottom: 36px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--teal);
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.02rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--border-teal);
+            transform: translateY(-2px);
+        }
+
+        .feature-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            background: rgba(0, 245, 212, 0.1);
+            border: 1px solid rgba(0, 245, 212, 0.22);
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.18rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .pedal-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .pedal-pill {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+        }
+
+        .pedal-oct { background: rgba(168, 85, 247, 0.14); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.35); }
+        .pedal-comp { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+        .pedal-echo { background: rgba(6, 182, 212, 0.14); color: #67e8f9; border-color: rgba(6, 182, 212, 0.35); }
+
+        /* Screenshot Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .shot-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            text-align: left;
+            padding: 0;
+            color: inherit;
+            font: inherit;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .shot-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-teal);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .shot-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 415 / 900;
+            object-fit: cover;
+        }
+
+        .shot-caption {
+            padding: 12px 14px;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        .shot-caption strong {
+            display: block;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        /* Native Dialog Lightbox */
+        dialog.lightbox {
+            margin: auto;
+            padding: 0;
+            border: 1px solid var(--border-teal);
+            border-radius: 18px;
+            background: #0b1015;
+            color: var(--text-primary);
+            max-width: min(92vw, 520px);
+            max-height: 92vh;
+            overflow: hidden;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+        }
+
+        dialog.lightbox::backdrop {
+            background: rgba(4, 7, 10, 0.82);
+            backdrop-filter: blur(8px);
+        }
+
+        .lightbox-inner {
+            display: flex;
+            flex-direction: column;
+            max-height: 92vh;
+        }
+
+        .lightbox-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .lightbox-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .lightbox-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lightbox-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 6px 11px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .lightbox-btn:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        .lightbox-img-wrap {
+            overflow: auto;
+            display: flex;
+            justify-content: center;
+            background: #06090c;
+            padding: 12px;
+        }
+
+        .lightbox-img-wrap img {
+            max-height: 76vh;
+            width: auto;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Curriculum */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .course-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 26px;
+        }
+
+        .course-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .course-tag {
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--laser-blue);
+        }
+
+        .pill-free {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(0, 245, 212, 0.14);
+            color: var(--teal);
+            border: 1px solid var(--border-teal);
+        }
+
+        .pill-pro {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.14);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        .course-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .course-card > p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+
+        .lesson-list {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+        }
+
+        .lesson-list li {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .lesson-list li::before {
+            content: "▸";
+            color: var(--teal);
+            flex-shrink: 0;
+        }
+
+        .lesson-list strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Free vs Pro */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .tier-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tier-card.pro {
+            border-color: rgba(245, 158, 11, 0.4);
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.07) 0%, var(--surface) 45%);
+        }
+
+        .tier-badge {
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+
+        .tier-free .tier-badge {
+            background: rgba(0, 245, 212, 0.14);
+            color: var(--teal);
+        }
+
+        .tier-card.pro .tier-badge {
+            background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            color: #ffffff;
+        }
+
+        .tier-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .tier-card .tier-desc {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            margin-bottom: 20px;
+        }
+
+        .check-list {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .check-list .check {
+            color: var(--teal);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .tier-card.pro .check {
+            color: #fbbf24;
+        }
+
+        /* Ecosystem & CTA Banner */
+        .cta-box {
+            background: linear-gradient(135deg, rgba(0, 245, 212, 0.1) 0%, rgba(51, 181, 255, 0.08) 100%);
+            border: 1px solid var(--border-teal);
+            border-radius: var(--radius-lg);
+            padding: 40px 28px;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            margin-bottom: 12px;
+        }
+
+        .cta-box p {
+            color: var(--text-secondary);
+            max-width: 620px;
+            margin: 0 auto 26px;
+        }
+
+        .ecosystem-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 26px;
+        }
+
+        .eco-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .eco-chip:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 36px 0 48px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--teal);
+        }
+
+        @media (max-width: 900px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-links li:not(:last-child) {
+                display: none;
+            }
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-grid,
+            .courses-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 52px 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" aria-label="Primary">
+        <div class="container nav-inner">
+            <a href="#top" class="brand-link">
+                <img src="images/icon.png" alt="Guitar Practice app icon" class="brand-icon" width="34" height="34">
+                <span class="wordmark"><span class="heavy">guitar</span><span class="light">practice</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#screenshots">Screenshots</a></li>
+                <li><a href="#curriculum">Curriculum</a></li>
+                <li><a href="#free-vs-pro">Free &amp; Pro</a></li>
+                <li><a href="../index.html">All Apps</a></li>
+                <li><a href="#download" class="nav-cta">Download</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="top" class="hero">
+        <div class="container">
+            <div class="hero-badge mono">iOS &amp; Android &bull; Free to Start &bull; No Subscriptions</div>
+            <h1>Learn to Jam with a <span class="accent">Live Backing Band</span> &amp; Animated Fretboard</h1>
+            <p class="hero-subtitle">
+                Stop memorizing static scale diagrams. <strong>Guitar Practice: Improvisation</strong> (iOS) and <strong>Guitarly Practice</strong> (Android) teach you to improvise through structured play-along drills, call-and-response jams, expressive style challenges, and quizzes.
+            </p>
+
+            <div id="download" class="store-buttons">
+                <a href="https://apps.apple.com/app/id6834034307" class="btn btn-primary" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.72-.93 2.74 1.01.08 2.02-.49 2.64-1.24z"/></svg>
+                    Download on the App Store (iOS)
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=g9.smt.guitarly.practice" class="btn btn-secondary" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.411 13.8533 8.082 12 8.082c-1.8533 0-3.5902.329-5.1368.8677L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+                    Get it on Google Play (Android)
+                </a>
+            </div>
+
+            <p class="hero-platform-note">
+                <strong>iPhone &amp; iPad</strong> (iOS 16+, split-screen on iPad) &bull; <strong>Android</strong> phones, tablets &amp; foldables &bull; Works 100% offline with zero ads
+            </p>
+
+            <div class="stats-bar" aria-label="App highlights">
+                <div class="stat-item">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">Structured Courses</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">28</div>
+                    <div class="stat-label">Play-Along Lessons</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">216+</div>
+                    <div class="stat-label">Guided Sessions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">28</div>
+                    <div class="stat-label">Interactive Quizzes</div>
+                </div>
+            </div>
+
+            <div class="hero-showcase">
+                <img
+                    src="images/ipad-hero.jpg"
+                    alt="Guitar Practice on iPad showing the live animated fretboard beside the structured 4-course lesson curriculum"
+                    width="1400"
+                    height="1050"
+                    fetchpriority="high"
+                    decoding="async"
+                >
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Key Features -->
+        <section id="features">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label mono">Built for Real Playing</span>
+                    <h2>Practice That Feels Like Playing in a Band</h2>
+                    <p>
+                        Every lesson pairs clear musical goals with a responsive virtual rhythm section, real-time fretboard guidance, and hands-on tone shaping—so theory turns into music under your fingers.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🎸</div>
+                        <h3>Live Animated Fretboard</h3>
+                        <p>
+                            Watch scale patterns, chord tones, root markers, and expressive bends light up in real time as the chord chart progresses. Adjust tempo on the fly (&plusmn;5 BPM), zoom the neck, or mute the lead guide to solo on your own.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🎛️</div>
+                        <h3>Backing Band &amp; Studio Mixer</h3>
+                        <p>
+                            Jam over a low-latency SoundFont audio engine with independent faders for Drums, Bass, Rhythm, and Lead. Swap instruments and drum grooves in the Mixer to match the feel you want.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">⚡</div>
+                        <h3>Built-In Lead Pedalboard</h3>
+                        <p>
+                            Sculpt the lead guide tone with three chained stompboxes—plus 6 instant rig presets (Dry, Blues, Studio, Slapback, Arena, Synth Oct) and tempo-synced delay subdivisions.
+                        </p>
+                        <div class="pedal-pills mono">
+                            <span class="pedal-pill pedal-oct">OCTAVER</span>
+                            <span class="pedal-pill pedal-comp">COMPRESSOR</span>
+                            <span class="pedal-pill pedal-echo">STEREO ECHO</span>
+                        </div>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🔥</div>
+                        <h3>Style Challenges &amp; Call-and-Response</h3>
+                        <p>
+                            Move beyond mechanical up-and-down drills with string skipping, triad targeting, call-and-response phrasing, and legendary style jams featuring bends and double stops.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">✅</div>
+                        <h3>Quizzes &amp; Progress Tracking</h3>
+                        <p>
+                            Lock in what you played. Every lesson ends with an interactive quiz that explains each answer and saves your best score, alongside automatic session completion tracking.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📱</div>
+                        <h3>Designed for Every Screen</h3>
+                        <p>
+                            Clean Fretboard, Mix, and Sessions tabs on phones, plus side-by-side split-screen layouts on iPad, Android tablets, and foldables—with Dark &amp; Light themes and awake-screen playback.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screenshots Gallery -->
+        <section id="screenshots">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label mono">Inside the App</span>
+                    <h2>See Every Screen Before You Download</h2>
+                    <p>
+                        Tap any screenshot to inspect the fretboard visualizer, curriculum, channel mixer, lead effects pedalboard, and quiz tracking up close.
+                    </p>
+                </div>
+
+                <div class="gallery-grid">
+                    <button type="button" class="shot-card" data-index="0" data-title="Animated Fretboard" data-src="images/screen-fretboard.jpg">
+                        <img src="images/screen-fretboard.jpg" alt="Live animated guitar fretboard with chord chart and tempo controls" width="415" height="900" loading="lazy" decoding="async">
+                        <div class="shot-caption">
+                            <strong>Animated Fretboard</strong>
+                            Scale shapes &amp; chord tones live
+                        </div>
+                    </button>
+
+                    <button type="button" class="shot-card" data-index="1" data-title="4 Courses, 28 Lessons" data-src="images/screen-curriculum.jpg">
+                        <img src="images/screen-curriculum.jpg" alt="Structured curriculum showing Start Here, Chords, and progress bars" width="415" height="900" loading="lazy" decoding="async">
+                        <div class="shot-caption">
+                            <strong>Structured Curriculum</strong>
+                            4 courses &bull; 28 lessons
+                        </div>
+                    </button>
+
+                    <button type="button" class="shot-card" data-index="2" data-title="Studio Channel Mixer" data-src="images/screen-mixer.jpg">
+                        <img src="images/screen-mixer.jpg" alt="Studio channel mixer with Drums, Bass, Rhythm, and Lead faders" width="415" height="900" loading="lazy" decoding="async">
+                        <div class="shot-caption">
+                            <strong>Control Your Band</strong>
+                            Drums, bass, rhythm &amp; lead mix
+                        </div>
+                    </button>
+
+                    <button type="button" class="shot-card" data-index="3" data-title="Built-In Lead Pedalboard" data-src="images/screen-pedalboard.jpg">
+                        <img src="images/screen-pedalboard.jpg" alt="Lead Effects pedalboard with Octaver, Compressor, and Stereo Echo stompboxes" width="415" height="900" loading="lazy" decoding="async">
+                        <div class="shot-caption">
+                            <strong>Lead Pedalboard</strong>
+                            Octaver, Compressor &amp; Echo
+                        </div>
+                    </button>
+
+                    <button type="button" class="shot-card" data-index="4" data-title="Style Challenges" data-src="images/screen-styles.jpg">
+                        <img src="images/screen-styles.jpg" alt="Style challenge fretboard displaying full-step bend and interval degrees" width="415" height="900" loading="lazy" decoding="async">
+                        <div class="shot-caption">
+                            <strong>Style Challenges</strong>
+                            Bends, double stops &amp; phrasing
+                        </div>
+                    </button>
+
+                    <button type="button" class="shot-card" data-index="5" data-title="All 7 Modes &amp; 3NPS" data-src="images/screen-modes.jpg">
+                        <img src="images/screen-modes.jpg" alt="Full neck 3-notes-per-string and modal interval display" width="415" height="900" loading="lazy" decoding="async">
+                        <div class="shot-caption">
+                            <strong>Unlock All 7 Modes</strong>
+                            CAGED &amp; 3-notes-per-string
+                        </div>
+                    </button>
+
+                    <button type="button" class="shot-card" data-index="6" data-title="Quizzes &amp; Session Progress" data-src="images/screen-quizzes.jpg">
+                        <img src="images/screen-quizzes.jpg" alt="Lesson sessions list with completion checkmarks and 3NPS introduction" width="415" height="900" loading="lazy" decoding="async">
+                        <div class="shot-caption">
+                            <strong>Quizzes &amp; Progress</strong>
+                            Track every session &amp; score
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Curriculum -->
+        <section id="curriculum">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label mono">Complete Roadmap</span>
+                    <h2>4 Courses. 28 Lessons. From First Jam to All 7 Modes.</h2>
+                    <p>
+                        Start with free core lessons to learn the player and your first scales, then progress step by step through chords, CAGED pentatonics, blues, and 3-notes-per-string modal soloing.
+                    </p>
+                </div>
+
+                <div class="courses-grid">
+                    <article class="course-card">
+                        <div class="course-top">
+                            <span class="course-tag mono">Course 01 &bull; 3 Lessons</span>
+                            <span class="pill-free mono">100% Free</span>
+                        </div>
+                        <h3>Start Here</h3>
+                        <p>Get comfortable with the interactive fretboard, backing band, lead effects, and your foundational scales.</p>
+                        <ul class="lesson-list">
+                            <li><strong>How to Use the App</strong> — Interactive App Tour, controls &amp; Lead Effects</li>
+                            <li><strong>Major Scale</strong> — Navigation, intervals, phrasing &amp; quiz</li>
+                            <li><strong>Pentatonic Major Scale</strong> — Drills, triad targets, call-and-response &amp; style jam</li>
+                        </ul>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-top">
+                            <span class="course-tag mono">Course 02 &bull; 4 Lessons</span>
+                            <span class="pill-pro mono">Pro</span>
+                        </div>
+                        <h3>Chords &amp; Harmony</h3>
+                        <p>Understand how chords are built across the neck and how to target chord tones when you solo.</p>
+                        <ul class="lesson-list">
+                            <li><strong>Open Chords &amp; CAGED System</strong> — Connecting open shapes up the neck</li>
+                            <li><strong>Shell Chords</strong> — Essential 3-note jazz &amp; soul voicings</li>
+                            <li><strong>Chord Theory &amp; Extensions</strong> — 7ths, 9ths, 13ths, sus chords &amp; the 7#9 Hendrix chord</li>
+                            <li><strong>Triads &amp; Inversions</strong> — Unlocking triad shapes across string sets</li>
+                        </ul>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-top">
+                            <span class="course-tag mono">Course 03 &bull; 13 Lessons</span>
+                            <span class="pill-free mono">Intro Free + Pro</span>
+                        </div>
+                        <h3>Pentatonic Shapes &amp; Blues</h3>
+                        <p>Master all ten major and minor CAGED pentatonic shapes, then blend major and minor blues like a pro.</p>
+                        <ul class="lesson-list">
+                            <li><strong>Introduction to Pentatonic Scales</strong> (Free) — Core concept &amp; fretboard map</li>
+                            <li><strong>5 Major CAGED Shapes</strong> — C, A, G, E &amp; D shapes with style challenges &amp; quizzes</li>
+                            <li><strong>5 Minor CAGED Shapes</strong> — Cm, Am, Gm, Em &amp; Dm shapes with bends &amp; jams</li>
+                            <li><strong>The Blues Scale &amp; Major/Minor Mixing</strong> — Blue notes, tension &amp; resolution</li>
+                        </ul>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-top">
+                            <span class="course-tag mono">Course 04 &bull; 8 Lessons</span>
+                            <span class="pill-free mono">Intro &amp; Pos 1 Free</span>
+                        </div>
+                        <h3>3 Notes Per String &amp; All 7 Modes</h3>
+                        <p>Put three even notes on every string for effortless legato, speed, and instant modal mastery across the entire fretboard.</p>
+                        <ul class="lesson-list">
+                            <li><strong>Introduction to 3 Notes Per String</strong> (Free) — Hear all 7 modes (Ionian to Locrian) from one shape</li>
+                            <li><strong>Position 1</strong> (Free) — Full drill suite, string skipping, chord tones &amp; jam</li>
+                            <li><strong>Positions 2 through 7</strong> — Complete 7-position coverage connecting the entire neck</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Free vs Pro -->
+        <section id="free-vs-pro">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label mono">Fair Independent Pricing</span>
+                    <h2>Free to Start. One-Time Pro Upgrade. Never a Subscription.</h2>
+                    <p>
+                        We build our apps independently to keep guitar practice ad-free, offline-friendly, and affordable—without monthly subscription fatigue.
+                    </p>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="tier-card tier-free">
+                        <span class="tier-badge mono">Free Download</span>
+                        <h3>Start Jamming Right Away</h3>
+                        <p class="tier-desc">Download and practice with zero sign-ups, zero ads, and no trial countdowns.</p>
+                        <ul class="check-list">
+                            <li><span class="check" aria-hidden="true">✓</span> Complete <strong>Start Here</strong> course (3 full lessons)</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Pentatonic &amp; 3-Notes-Per-String introductions + 3NPS Position 1</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Live animated 24-fret fretboard, tempo control &amp; lead mute</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Built-in Lead Effects pedalboard (Octaver, Compressor, Echo)</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Interactive quizzes, progress tracking &amp; 100% offline use</li>
+                        </ul>
+                    </div>
+
+                    <div class="tier-card pro">
+                        <span class="tier-badge mono">Pro &bull; One-Time Purchase</span>
+                        <h3>Guitar Practice Pro</h3>
+                        <p class="tier-desc">A single purchase unlocks the entire curriculum and full backing-band studio—yours to keep.</p>
+                        <ul class="check-list">
+                            <li><span class="check" aria-hidden="true">✓</span> <strong>All 28 lessons</strong> — Chords, all 10 CAGED pentatonics, Blues &amp; all 7 3NPS positions</li>
+                            <li><span class="check" aria-hidden="true">✓</span> <strong>Future lessons included</strong> as new content is added</li>
+                            <li><span class="check" aria-hidden="true">✓</span> <strong>All instruments</strong> in the Mixer (organs, synths, acoustic &amp; electric guitars)</li>
+                            <li><span class="check" aria-hidden="true">✓</span> <strong>All drum &amp; bass patterns</strong> to customize any session's groove</li>
+                            <li><span class="check" aria-hidden="true">✓</span> <strong>No subscription</strong>, no account required, no ads ever</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA & Ecosystem -->
+        <section>
+            <div class="container">
+                <div class="cta-box">
+                    <h2>Ready to Turn Scales Into Real Solos?</h2>
+                    <p>
+                        Download <strong>Guitar Practice: Improvisation</strong> on iOS or <strong>Guitarly Practice</strong> on Android and start jamming with your virtual backing band today.
+                    </p>
+                    <div class="store-buttons" style="margin-bottom: 10px;">
+                        <a href="https://apps.apple.com/app/id6834034307" class="btn btn-primary" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.72-.93 2.74 1.01.08 2.02-.49 2.64-1.24z"/></svg>
+                            Download on App Store
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=g9.smt.guitarly.practice" class="btn btn-secondary" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.411 13.8533 8.082 12 8.082c-1.8533 0-3.5902.329-5.1368.8677L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+                            Get on Google Play
+                        </a>
+                    </div>
+
+                    <div class="ecosystem-links" aria-label="More from Guitarists Collaboration">
+                        <a href="https://www.youtube.com/@guitarlyApp" class="eco-chip" target="_blank" rel="noopener">▶ YouTube Tutorials</a>
+                        <a href="../chord-identifier.html" class="eco-chip">🎸 Free Chord Finder</a>
+                        <a href="../guitarstudio/" class="eco-chip">🎛️ Guitar Studio</a>
+                        <a href="../guitarsolo/" class="eco-chip">🎼 Guitar Solo</a>
+                        <a href="../guitarly/" class="eco-chip">🎵 Guitarly</a>
+                        <a href="../guitarsoloist/" class="eco-chip">⚡ Guitar Soloist</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-inner">
+            <p>&copy; 2026 Guitarists Collaboration &bull; Independent Guitar Practice Apps</p>
+            <ul class="footer-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../recommended-apps.html">All Apps</a></li>
+                <li><a href="../privacy.html">Privacy Policy</a></li>
+                <li><a href="../terms.html">Terms of Service</a></li>
+                <li><a href="mailto:guitarly.app@gmail.com?subject=Guitar%20Practice%20Support">Support</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Accessible Native Dialog Lightbox -->
+    <dialog id="shot-lightbox" class="lightbox" aria-labelledby="lightbox-title">
+        <div class="lightbox-inner">
+            <div class="lightbox-bar">
+                <span id="lightbox-title" class="lightbox-title">Screenshot</span>
+                <div class="lightbox-controls">
+                    <button type="button" id="lb-prev" class="lightbox-btn" aria-label="Previous screenshot">&larr;</button>
+                    <button type="button" id="lb-next" class="lightbox-btn" aria-label="Next screenshot">&rarr;</button>
+                    <button type="button" id="lb-close" class="lightbox-btn" aria-label="Close preview">✕</button>
+                </div>
+            </div>
+            <div class="lightbox-img-wrap">
+                <img id="lightbox-img" src="" alt="">
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        (function () {
+            const cards = Array.from(document.querySelectorAll('.shot-card'));
+            const dialog = document.getElementById('shot-lightbox');
+            const imgEl = document.getElementById('lightbox-img');
+            const titleEl = document.getElementById('lightbox-title');
+            const prevBtn = document.getElementById('lb-prev');
+            const nextBtn = document.getElementById('lb-next');
+            const closeBtn = document.getElementById('lb-close');
+            if (!dialog || !cards.length) return;
+
+            let currentIndex = 0;
+
+            function showShot(index) {
+                currentIndex = (index + cards.length) % cards.length;
+                const card = cards[currentIndex];
+                const img = card.querySelector('img');
+                imgEl.src = card.dataset.src;
+                imgEl.alt = img ? img.alt : card.dataset.title;
+                titleEl.textContent = card.dataset.title;
+            }
+
+            cards.forEach((card, idx) => {
+                card.addEventListener('click', () => {
+                    showShot(idx);
+                    if (typeof dialog.showModal === 'function') {
+                        dialog.showModal();
+                    }
+                });
+            });
+
+            prevBtn.addEventListener('click', () => showShot(currentIndex - 1));
+            nextBtn.addEventListener('click', () => showShot(currentIndex + 1));
+            closeBtn.addEventListener('click', () => dialog.close());
+
+            // Light-dismiss when clicking the backdrop outside the dialog box
+            dialog.addEventListener('click', (event) => {
+                if (event.target === dialog) {
+                    dialog.close();
+                }
+            });
+
+            dialog.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowLeft') showShot(currentIndex - 1);
+                if (event.key === 'ArrowRight') showShot(currentIndex + 1);
+            });
+        })();
+    </script>
+</body>
+</html>
