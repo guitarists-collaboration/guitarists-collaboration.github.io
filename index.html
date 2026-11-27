@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guitarists Collaboration | Indie Guitar Practice Apps, Backing Tracks &amp; Free Chord Finder</title>
-    <meta name="description" content="Indie, ad-free guitar practice apps for iOS and Android (Guitar Practice, Guitar Studio, Guitar Solo), one-tap backing track sharing, and a free interactive 24-fret Chord Identifier right in your browser.">
+    <title>Guitarists Collaboration | Share Backing Tracks, Indie Guitar Apps &amp; Free Chord Finder</title>
+    <meta name="description" content="Share guitar backing tracks with fellow musicians, browse free one-tap community jam tracks, try our free browser Chord Finder, and explore our ad-free iOS &amp; Android apps: Guitar Practice, Guitar Studio, and Guitar Solo.">
     <meta name="apple-itunes-app" content="app-id=6834034307">
     <meta name="google-site-verification" content="liHJB1AK5JC03vKH6L8U3ZhfU2HnKH2FUKVeBxOfZGo" />
     <link rel="canonical" href="https://guitarists-collaboration.github.io/">
     <link rel="icon" type="image/png" href="guitarpractice/images/icon.png">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://guitarists-collaboration.github.io/">
-    <meta property="og:title" content="Guitarists Collaboration — Indie Guitar Apps, Track Sharing &amp; Free Chord Finder">
-    <meta property="og:description" content="Play with a live backing band, master the fretboard, share jam tracks with bandmates, and identify any chord free in your browser. Zero subscriptions, zero ads.">
+    <meta property="og:title" content="Guitarists Collaboration — Share Backing Tracks &amp; Jam Together">
+    <meta property="og:description" content="Share custom backing tracks with fellow guitarists, grab free one-tap jam tracks, and explore our ad-free iOS &amp; Android apps.">
     <meta property="og:image" content="https://guitarists-collaboration.github.io/guitarpractice/images/ipad-hero.jpg">
 
     <script type="application/ld+json">
@@ -32,7 +32,7 @@
                 "@type": "WebSite",
                 "name": "Guitarists Collaboration",
                 "url": "https://guitarists-collaboration.github.io/",
-                "description": "Independent guitar practice apps, live backing track sharing, and a free interactive chord finder for iOS, iPadOS, Android, and the web."
+                "description": "Share custom guitar backing tracks with fellow musicians, explore our 3 ad-free iOS & Android guitar apps, and identify chords free in your browser."
             },
             {
                 "@type": "ItemList",
@@ -73,24 +73,6 @@
                             "https://apps.apple.com/us/app/guitar-solo-backing-tracks/id6801060836",
                             "https://play.google.com/store/apps/details?id=guitar.solo"
                         ]
-                    },
-                    {
-                        "@type": "SoftwareApplication",
-                        "position": 4,
-                        "name": "Guitarly",
-                        "operatingSystem": "Android",
-                        "applicationCategory": "MusicApplication",
-                        "url": "https://guitarists-collaboration.github.io/guitarly/",
-                        "downloadUrl": "https://play.google.com/store/apps/details?id=g9.guitarly"
-                    },
-                    {
-                        "@type": "SoftwareApplication",
-                        "position": 5,
-                        "name": "Guitar Soloist",
-                        "operatingSystem": "Android",
-                        "applicationCategory": "MusicApplication",
-                        "url": "https://guitarists-collaboration.github.io/guitarsoloist/",
-                        "downloadUrl": "https://play.google.com/store/apps/details?id=g9.smt.guitarSoloist"
                     }
                 ]
             }
@@ -107,7 +89,6 @@
             accent-color: #00f5d4;
             --bg: #080c10;
             --surface: #121821;
-            --surface-card: #161e29;
             --border: rgba(255, 255, 255, 0.08);
             --border-teal: rgba(0, 245, 212, 0.3);
             --teal: #00f5d4;
@@ -117,58 +98,26 @@
             --text-secondary: #94a3b8;
             --text-muted: #64748b;
             --radius-md: 14px;
-            --radius-lg: 20px;
+            --radius-lg: 18px;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg);
-            background-image:
-                radial-gradient(ellipse 75% 45% at 50% -10%, rgba(0, 245, 212, 0.11), transparent 65%),
-                radial-gradient(ellipse 50% 35% at 90% 25%, rgba(51, 181, 255, 0.06), transparent 60%);
+            background-image: radial-gradient(ellipse 75% 40% at 50% -10%, rgba(0, 245, 212, 0.11), transparent 65%);
             color: var(--text-primary);
-            line-height: 1.65;
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
         }
 
-        h1, h2, h3, h4 {
-            font-family: 'Outfit', sans-serif;
-            letter-spacing: -0.02em;
-            color: var(--text-primary);
-            line-height: 1.2;
-        }
-
-        .mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        a:focus-visible,
-        button:focus-visible,
-        summary:focus-visible {
-            outline: 2px solid var(--teal);
-            outline-offset: 3px;
-        }
-
-        ::selection {
-            background: rgba(0, 245, 212, 0.28);
-            color: #ffffff;
-        }
-
-        .container {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
+        h1, h2, h3 { font-family: 'Outfit', sans-serif; letter-spacing: -0.02em; line-height: 1.2; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+        ::selection { background: rgba(0, 245, 212, 0.28); color: #ffffff; }
+        .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
 
         /* Navbar */
         .navbar {
@@ -181,47 +130,12 @@
             top: 0;
             z-index: 100;
         }
-
-        .nav-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .logo {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 800;
-            text-decoration: none;
-            color: var(--text-primary);
-            letter-spacing: -0.02em;
-        }
-
-        .logo span {
-            color: var(--teal);
-            font-weight: 500;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 22px;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.15s;
-        }
-
-        .nav-links a:hover {
-            color: var(--teal);
-        }
-
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .logo { font-family: 'Outfit', sans-serif; font-size: 1.18rem; font-weight: 800; text-decoration: none; color: var(--text-primary); }
+        .logo span { color: var(--teal); font-weight: 500; }
+        .nav-links { display: flex; gap: 22px; list-style: none; align-items: center; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--teal); }
         .nav-pill {
             background: rgba(0, 245, 212, 0.12);
             border: 1px solid var(--border-teal);
@@ -230,592 +144,157 @@
             border-radius: 999px;
             font-weight: 600 !important;
         }
-
-        .nav-pill:hover {
-            background: rgba(0, 245, 212, 0.2);
-        }
+        .nav-pill:hover { background: rgba(0, 245, 212, 0.2); }
 
         /* Hero */
-        .hero {
-            padding: 58px 0 42px;
-        }
-
-        .hero-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 5px 13px;
-            border-radius: 999px;
-            background: rgba(0, 245, 212, 0.1);
-            border: 1px solid var(--border-teal);
-            color: var(--teal);
-            font-size: 0.78rem;
-            font-weight: 600;
-            margin-bottom: 18px;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.1rem, 4.6vw, 3.3rem);
-            font-weight: 800;
-            max-width: 780px;
-            margin-bottom: 16px;
-        }
-
+        .hero { padding: 54px 0 38px; }
+        .hero h1 { font-size: clamp(2rem, 4.4vw, 3.05rem); font-weight: 800; max-width: 740px; margin-bottom: 14px; }
         .hero h1 .accent {
             background: linear-gradient(135deg, var(--teal) 0%, var(--laser-blue) 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
-
-        .hero p {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-            max-width: 680px;
-            margin-bottom: 26px;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+        .hero p { color: var(--text-secondary); font-size: 1.06rem; max-width: 650px; margin-bottom: 24px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
         .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 13px 22px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-decoration: none;
-            border: 1px solid transparent;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 20px; border-radius: 11px; font-weight: 700; font-size: 0.94rem;
+            text-decoration: none; border: 1px solid transparent; cursor: pointer;
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
         }
-
         .btn-primary {
             background: linear-gradient(135deg, #00f5d4 0%, #00b4d8 100%);
             color: #071014;
-            box-shadow: 0 8px 24px rgba(0, 245, 212, 0.28);
+            box-shadow: 0 6px 20px rgba(0, 245, 212, 0.26);
         }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(0, 245, 212, 0.42);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(255, 255, 255, 0.15);
-            color: var(--text-primary);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.11);
-            border-color: var(--border-teal);
-            transform: translateY(-2px);
-        }
-
-        /* Sections */
-        section {
-            padding: 52px 0;
-            border-top: 1px solid var(--border);
-        }
-
-        .section-label {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--teal);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        section h2 {
-            font-size: clamp(1.6rem, 3vw, 2.2rem);
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-
-        .section-intro {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            max-width: 700px;
-            margin-bottom: 28px;
-        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 245, 212, 0.4); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); color: var(--text-primary); }
+        .btn-secondary:hover { border-color: var(--border-teal); transform: translateY(-2px); }
 
         /* Incoming Shared Track Banner */
         .incoming-banner {
             background: linear-gradient(135deg, rgba(0, 245, 212, 0.12) 0%, rgba(51, 181, 255, 0.08) 100%);
             border: 1px solid var(--border-teal);
             border-radius: var(--radius-lg);
-            padding: 28px;
-            margin-bottom: 36px;
-        }
-
-        /* Free Chord Finder Spotlight */
-        .tool-spotlight {
-            display: grid;
-            grid-template-columns: 1.25fr 0.95fr;
-            gap: 28px;
-            align-items: center;
-            background: linear-gradient(135deg, rgba(0, 245, 212, 0.09) 0%, rgba(18, 24, 33, 0.95) 55%);
-            border: 1px solid var(--border-teal);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-        }
-
-        .tool-spotlight h2 {
-            font-size: clamp(1.5rem, 2.8vw, 2rem);
-            margin-bottom: 10px;
-        }
-
-        .tool-spotlight p {
-            color: var(--text-secondary);
-            margin-bottom: 18px;
-            font-size: 0.98rem;
-        }
-
-        .tool-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 22px;
-        }
-
-        .tool-pill {
-            font-size: 0.78rem;
-            color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            padding: 4px 10px;
-            border-radius: 999px;
-        }
-
-        /* Mini visual fretboard graphic for the Chord Finder card */
-        .fret-preview {
-            background: #0b1118;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px;
-            padding: 18px;
-        }
-
-        .fret-preview-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            font-size: 0.85rem;
-        }
-
-        .fret-chord-name {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--teal);
-        }
-
-        .fret-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            border-left: 4px solid #cbd5e1;
-            border-top: 1px solid rgba(255, 255, 255, 0.16);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-            position: relative;
-        }
-
-        .fret-cell {
-            height: 30px;
-            border-right: 1px solid rgba(255, 255, 255, 0.15);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .dot {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: var(--teal);
-            color: #071014;
-            font-size: 0.68rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 12px rgba(0, 245, 212, 0.5);
-        }
-
-        .dot.root {
-            background: var(--orange);
-            box-shadow: 0 0 12px rgba(255, 159, 28, 0.5);
-        }
-
-        .fret-preview-foot {
-            margin-top: 12px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        /* 3 Main Apps Grid */
-        .apps-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .app-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
             padding: 24px;
-            display: flex;
-            flex-direction: column;
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            margin-top: 24px;
         }
 
-        .app-card:hover {
-            border-color: var(--border-teal);
-            transform: translateY(-3px);
-        }
-
-        .app-card-head {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-
-        .app-icon {
-            width: 54px;
-            height: 54px;
-            border-radius: 13px;
-            flex-shrink: 0;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-        }
-
-        .app-card-head h3 {
-            font-size: 1.3rem;
-            margin-bottom: 3px;
-        }
-
-        .app-platforms {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        .best-for {
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--teal);
-            background: rgba(0, 245, 212, 0.08);
-            border: 1px solid rgba(0, 245, 212, 0.22);
-            border-radius: 8px;
-            padding: 7px 11px;
-            margin-bottom: 14px;
-        }
-
-        .best-for.solo {
-            color: var(--orange);
-            background: rgba(255, 159, 28, 0.09);
-            border-color: rgba(255, 159, 28, 0.28);
-        }
-
-        .best-for.studio {
-            color: var(--laser-blue);
-            background: rgba(51, 181, 255, 0.09);
-            border-color: rgba(51, 181, 255, 0.28);
-        }
-
-        .app-card > p {
-            color: var(--text-secondary);
-            font-size: 0.92rem;
-            margin-bottom: 14px;
-        }
-
-        .app-bullets {
-            list-style: none;
-            display: grid;
-            gap: 7px;
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-
-        .app-bullets li {
-            font-size: 0.86rem;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-        }
-
-        .app-bullets li::before {
-            content: "▸";
-            color: var(--teal);
-            flex-shrink: 0;
-        }
-
-        .store-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .mini-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: var(--text-primary);
-            padding: 8px 12px;
-            border-radius: 9px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.15s ease;
-        }
-
-        .mini-btn:hover {
-            border-color: var(--teal);
-            background: rgba(0, 245, 212, 0.1);
-        }
-
-        .mini-btn svg {
-            width: 15px;
-            height: 15px;
-            fill: currentColor;
-            flex-shrink: 0;
-        }
-
-        .card-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--teal);
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-decoration: none;
-        }
-
-        .card-link:hover {
-            text-decoration: underline;
-        }
+        /* Sections */
+        section { padding: 44px 0; border-top: 1px solid var(--border); }
+        .section-label { font-size: 0.76rem; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; display: block; }
+        section h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 800; margin-bottom: 8px; }
+        .section-intro { color: var(--text-secondary); font-size: 0.96rem; max-width: 680px; margin-bottom: 24px; }
 
         /* Jam Tracks Grid */
-        .tracks-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
+        .tracks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .track-card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
-            padding: 20px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
             transition: border-color 0.2s ease, transform 0.2s ease;
         }
-
-        .track-card:hover {
-            border-color: var(--border-teal);
-            transform: translateY(-2px);
-        }
-
-        .track-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.74rem;
-            color: var(--teal);
-            margin-bottom: 8px;
-        }
-
-        .track-card h3 {
-            font-size: 1.12rem;
-            margin-bottom: 6px;
-        }
-
+        .track-card:hover { border-color: var(--border-teal); transform: translateY(-2px); }
+        .track-meta { display: flex; justify-content: space-between; font-size: 0.73rem; color: var(--teal); margin-bottom: 6px; }
+        .track-card h3 { font-size: 1.06rem; margin-bottom: 8px; }
         .track-chords {
-            font-size: 0.8rem;
-            color: var(--text-primary);
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 8px 10px;
-            margin-bottom: 10px;
-            overflow-x: auto;
-            white-space: nowrap;
+            font-size: 0.78rem; color: var(--text-primary);
+            background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border);
+            border-radius: 8px; padding: 7px 10px; margin-bottom: 14px;
+            overflow-x: auto; white-space: nowrap;
         }
 
-        .track-desc {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            margin-bottom: 14px;
-            flex-grow: 1;
-        }
-
-        /* Track Sharing & Indie Note */
-        .two-col {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-        }
-
-        .panel-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 26px;
-        }
-
-        .panel-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-        }
-
-        .panel-card p {
-            color: var(--text-secondary);
-            font-size: 0.94rem;
-            margin-bottom: 14px;
-        }
-
-        .panel-card ul {
-            list-style: none;
-            display: grid;
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-
-        .panel-card li {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-        }
-
-        .panel-card li::before {
-            content: "•";
-            color: var(--teal);
-            font-weight: 700;
-        }
-
-        details.tech-note {
-            margin-top: 12px;
-            background: rgba(0, 0, 0, 0.28);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 12px 14px;
-            font-size: 0.84rem;
-            color: var(--text-secondary);
-        }
-
-        details.tech-note summary {
-            cursor: pointer;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .code-block {
-            background: #070a0e;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 10px 12px;
-            font-size: 0.78rem;
-            color: var(--teal);
-            overflow-x: auto;
-            margin-top: 10px;
-        }
-
-        /* Legacy Strip */
-        .legacy-strip {
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px dashed rgba(255, 255, 255, 0.12);
+        .submit-bar {
+            margin-top: 20px;
+            background: rgba(0, 245, 212, 0.06);
+            border: 1px solid var(--border-teal);
             border-radius: var(--radius-md);
             padding: 18px 22px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
-        }
-
-        .legacy-strip p {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            max-width: 620px;
-        }
-
-        .legacy-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 36px 0 48px;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
             gap: 16px;
         }
+        .submit-bar p { color: var(--text-secondary); font-size: 0.92rem; max-width: 660px; }
+        .submit-bar strong { color: var(--text-primary); }
 
-        .footer-links {
+        details.tech-note {
+            margin-top: 14px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+        details.tech-note summary { cursor: pointer; color: var(--text-secondary); font-weight: 500; }
+        details.tech-note p { margin-top: 8px; color: var(--text-secondary); max-width: 720px; }
+
+        /* 3 Main Apps Grid */
+        .apps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .app-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .app-card:hover { border-color: var(--border-teal); transform: translateY(-2px); }
+        .app-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .app-icon { width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0; }
+        .app-card-head h3 { font-size: 1.22rem; }
+        .app-card > p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 18px; flex-grow: 1; }
+
+        .store-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .mini-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-primary);
+            padding: 7px 11px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .mini-btn:hover { border-color: var(--teal); background: rgba(0, 245, 212, 0.1); }
+        .mini-btn svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+        .card-link { color: var(--teal); font-weight: 600; font-size: 0.88rem; text-decoration: none; }
+        .card-link:hover { text-decoration: underline; }
+
+        /* Compact Chord Finder Banner */
+        .tool-bar {
+            background: linear-gradient(135deg, rgba(0, 245, 212, 0.08) 0%, rgba(18, 24, 33, 0.95) 60%);
+            border: 1px solid var(--border-teal);
+            border-radius: var(--radius-lg);
+            padding: 24px 28px;
             display: flex;
             flex-wrap: wrap;
-            gap: 18px;
-            list-style: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
         }
+        .tool-bar p { color: var(--text-secondary); font-size: 0.94rem; max-width: 600px; margin-top: 4px; }
 
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
+        /* Footer */
+        footer { border-top: 1px solid var(--border); padding: 32px 0 44px; color: var(--text-muted); font-size: 0.85rem; }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 18px; list-style: none; }
+        .footer-links a { color: var(--text-secondary); text-decoration: none; }
+        .footer-links a:hover { color: var(--teal); }
+
+        @media (max-width: 900px) {
+            .apps-grid, .tracks-grid { grid-template-columns: 1fr; }
         }
-
-        .footer-links a:hover {
-            color: var(--teal);
-        }
-
-        @media (max-width: 960px) {
-            .apps-grid,
-            .tracks-grid {
-                grid-template-columns: 1fr;
-            }
-            .tool-spotlight,
-            .two-col {
-                grid-template-columns: 1fr;
-            }
-        }
-
         @media (max-width: 680px) {
-            .nav-links li:not(:last-child) {
-                display: none;
-            }
-            .hero {
-                padding: 40px 0 30px;
-            }
+            .nav-links li:not(:last-child) { display: none; }
+            .hero { padding: 38px 0 28px; }
         }
-
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -824,112 +303,142 @@
 </head>
 <body>
 
-    <!-- Top Navigation -->
     <nav class="navbar" aria-label="Primary">
         <div class="container nav-inner">
-            <a href="index.html" class="logo">
-                Guitarists<span>Collaboration</span>
-            </a>
+            <a href="index.html" class="logo">Guitarists<span>Collaboration</span></a>
             <ul class="nav-links">
-                <li><a href="#apps">The 3 Apps</a></li>
-                <li><a href="#jam-tracks">Free Jam Tracks</a></li>
-                <li><a href="#sharing">Track Sharing</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="chord-identifier.html" class="nav-pill">🎸 Free Chord Finder</a></li>
+                <li><a href="#jam-tracks">Jam Tracks</a></li>
+                <li><a href="#apps">Apps</a></li>
+                <li><a href="https://www.youtube.com/@guitarlyApp" target="_blank" rel="noopener">YouTube</a></li>
+                <li><a href="chord-identifier.html" class="nav-pill">🎸 Chord Finder</a></li>
             </ul>
         </div>
     </nav>
 
     <main class="container">
 
-        <!-- Dynamic Shared Track Receiver (only visible when ?mix= is present) -->
-        <div id="incoming-track-banner" class="incoming-banner" style="display: none; margin-top: 28px;">
-            <span class="section-label mono" style="color: var(--teal);">Shared Backing Track Ready</span>
-            <h2 style="margin-bottom: 8px;">Someone shared a jam track with you!</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 18px;">
-                Pick whichever app you have installed on your phone or tablet to open this chord progression right away:
-            </p>
+        <!-- Incoming Shared Track Receiver (only shown when ?mix= is present) -->
+        <div id="incoming-track-banner" class="incoming-banner" style="display: none;">
+            <span class="section-label mono">Shared Backing Track</span>
+            <h2 style="margin-bottom: 6px;">A guitarist shared a backing track with you!</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">Open it directly in your app below:</p>
             <div class="store-row" id="incoming-track-actions" style="margin-bottom: 0;"></div>
         </div>
 
         <!-- Hero -->
         <header class="hero">
-            <div class="hero-eyebrow mono">Built by an indie guitarist &bull; No subscriptions &bull; Works offline</div>
-            <h1>Better Guitar Practice, <span class="accent">Live Backing Bands</span> &amp; Free Fretboard Tools</h1>
+            <h1>Share Your <span class="accent">Backing Tracks</span> with Fellow Musicians</h1>
             <p>
-                Whether you want guided improvisation lessons, a custom jam band with a tuner, or focused scale workouts, these ad-free apps are built so you can pick up your guitar and play — no accounts, no monthly fees, and one-tap backing track sharing with bandmates.
+                A simple indie hub for guitarists to share custom jam tracks with bandmates and friends — backed by our 3 ad-free iOS &amp; Android apps (zero subscriptions, works offline) and a free browser Chord Finder.
             </p>
             <div class="hero-actions">
-                <a href="chord-identifier.html" class="btn btn-primary">🎸 Try the Free Chord Identifier</a>
-                <a href="#apps" class="btn btn-secondary">Explore the 3 Apps &darr;</a>
+                <a href="#jam-tracks" class="btn btn-primary">🎵 Browse Community Jam Tracks</a>
+                <a href="chord-identifier.html" class="btn btn-secondary">🎸 Open Free Chord Finder</a>
             </div>
         </header>
 
-        <!-- 1. Free Browser Tool Spotlight -->
-        <section id="tools" style="padding-top: 24px; border-top: none;">
-            <div class="tool-spotlight">
-                <div>
-                    <span class="section-label mono">Free in Your Browser &bull; No Download</span>
-                    <h2>Stuck on a Mystery Chord Shape?</h2>
-                    <p>
-                        Tap any notes on our interactive 24-fret neck to see what chord you're playing, hear it strummed, inspect intervals and slash-chord inversions, or send it straight into Guitar Studio or Guitar Solo.
-                    </p>
-                    <div class="tool-pills">
-                        <span class="tool-pill">24-Fret Interactive Neck</span>
-                        <span class="tool-pill">Audio Strum Preview</span>
-                        <span class="tool-pill">Alternate Tunings</span>
-                        <span class="tool-pill">Inversions &amp; Intervals</span>
-                    </div>
-                    <a href="chord-identifier.html" class="btn btn-primary">Open Chord Identifier &rarr;</a>
-                </div>
+        <!-- 1. Community Jam Tracks -->
+        <section id="jam-tracks" style="padding-top: 32px;">
+            <span class="section-label mono">Tap on Your Phone to Open in App</span>
+            <h2>Community Jam Tracks</h2>
+            <p class="section-intro">
+                Tap any track below on your iPhone, iPad, or Android device to load it straight into <strong>Guitar Studio</strong> or <strong>Guitar Solo</strong> — no accounts, no downloads, and you can save it straight to your own track slots.
+            </p>
 
-                <div class="fret-preview" aria-hidden="true">
-                    <div class="fret-preview-head">
-                        <span class="fret-chord-name">Cmaj7</span>
-                        <span class="mono" style="color: var(--text-muted); font-size: 0.78rem;">R &middot; 3 &middot; 5 &middot; 7</span>
+            <div class="tracks-grid">
+                <article class="track-card">
+                    <div class="track-meta mono"><span>Key of Am</span><span>68 BPM &bull; Slow Blues</span></div>
+                    <h3>Slow Minor Blues in A</h3>
+                    <div class="track-chords mono">Am7 | Dm7 | Am7 | F7 | E7 | Am7</div>
+                    <div class="store-row" style="margin-bottom: 0;">
+                        <a href="guitarstudio/?mix=eJy1Tk0LgkAU_CvLnD2k5gd7MyroEAhCl-iQtpBkK6wrHcT_3qwUdAnq4Gnem5k3bwZoSBRN-xD7WrdGrJpedaLWIoOHG7XszsFCxqmHagcZJB5MDulzPUCmkaMD7rHjOSycQIyolM7IgwudfkClLBg5_WBqybgwJL5Vwze8vkIuCR3kcUA1dUicfaI7t7_K5krbs211XWH0_rauZ7HO03X7s3Mzx_vPUAVpTa--35zGJ06LpiM" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eJy1Tk0LgkAU_CvLnD2k5gd7MyroEAhCl-iQtpBkK6wrHcT_3qwUdAnq4Gnem5k3bwZoSBRN-xD7WrdGrJpedaLWIoOHG7XszsFCxqmHagcZJB5MDulzPUCmkaMD7rHjOSycQIyolM7IgwudfkClLBg5_WBqybgwJL5Vwze8vkIuCR3kcUA1dUicfaI7t7_K5krbs211XWH0_rauZ7HO03X7s3Mzx_vPUAVpTa--35zGJ06LpiM" class="mini-btn">🎸 Guitar Solo</a>
                     </div>
-                    <div class="fret-grid">
-                        <div class="fret-cell"></div><div class="fret-cell"></div><div class="fret-cell"></div><div class="fret-cell"></div>
-                        <div class="fret-cell"></div><div class="fret-cell"></div><div class="fret-cell"></div><div class="fret-cell"></div>
-                        <div class="fret-cell"></div><div class="fret-cell"></div><div class="fret-cell"></div><div class="fret-cell"></div>
-                        <div class="fret-cell"></div><div class="fret-cell"><span class="dot">3</span></div><div class="fret-cell"></div><div class="fret-cell"></div>
-                        <div class="fret-cell"></div><div class="fret-cell"></div><div class="fret-cell"><span class="dot root">R</span></div><div class="fret-cell"></div>
+                </article>
+
+                <article class="track-card">
+                    <div class="track-meta mono"><span>Key of Bm</span><span>104 BPM &bull; Funk</span></div>
+                    <h3>Funky Dorian in Bm</h3>
+                    <div class="track-chords mono">Bm7 | E9 | Bm7 | E9</div>
+                    <div class="store-row" style="margin-bottom: 0;">
+                        <a href="guitarstudio/?mix=eJyVjr0KwkAQhF8lTH1F_kx0S1EhnSDYiIWJAUPwhEtSSMi7O3tJZSFYze18c7M7wkJwGGz7DnYv19xs0Nhg-4RBS-AfPSQKU4OqgMS5gTvSWHE-Q9aqRQxJ1acm6lMzglKDNO4MRrEap2UZW0u2JRnVw5DffUn1mDs6yGVE5W_INe5pp_NyKCYzB_ab3_yvghrSu6H-Tl6nDzDiS3o" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eJyVjr0KwkAQhF8lTH1F_kx0S1EhnSDYiIWJAUPwhEtSSMi7O3tJZSFYze18c7M7wkJwGGz7DnYv19xs0Nhg-4RBS-AfPSQKU4OqgMS5gTvSWHE-Q9aqRQxJ1acm6lMzglKDNO4MRrEap2UZW0u2JRnVw5DffUn1mDs6yGVE5W_INe5pp_NyKCYzB_ab3_yvghrSu6H-Tl6nDzDiS3o" class="mini-btn">🎸 Guitar Solo</a>
                     </div>
-                    <div class="fret-preview-foot mono">
-                        <span>Frets 1–4</span>
-                        <span>Click any string to hear</span>
+                </article>
+
+                <article class="track-card">
+                    <div class="track-meta mono"><span>Key of E</span><span>118 BPM &bull; Shuffle</span></div>
+                    <h3>Classic Rock Shuffle in E</h3>
+                    <div class="track-chords mono">E7 | E7 | A7 | E7 | B7 | A7 | E7 | B7</div>
+                    <div class="store-row" style="margin-bottom: 0;">
+                        <a href="guitarstudio/?mix=eJzNjT0PgjAURf9Kc-cOgh9gNzEODiZEEhfjALVAA2kTWibCf_cVZwcHE6ebk3vPexMMBI596ZyW7Gplx4p2rOteMW3YCRwd9SE9RBSlHPIMEe85hpyS8AaRbjkqwh3HkzCKE-KCvMzaRiuSK5LWG8qlXpENQSjb9w0HcZ8gw6ckrJfSBWQXbezAcmV86a3REjP_dnn4wc3sb74rCD-M6rPzmF_5RYcA" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eJzNjT0PgjAURf9Kc-cOgh9gNzEODiZEEhfjALVAA2kTWibCf_cVZwcHE6ebk3vPexMMBI596ZyW7Gplx4p2rOteMW3YCRwd9SE9RBSlHPIMEe85hpyS8AaRbjkqwh3HkzCKE-KCvMzaRiuSK5LWG8qlXpENQSjb9w0HcZ8gw6ckrJfSBWQXbezAcmV86a3REjP_dnn4wc3sb74rCD-M6rPzmF_5RYcA" class="mini-btn">🎸 Guitar Solo</a>
                     </div>
-                </div>
+                </article>
+
+                <article class="track-card">
+                    <div class="track-meta mono"><span>Key of G</span><span>122 BPM &bull; Bossa</span></div>
+                    <h3>Bossa Nova Jam in G</h3>
+                    <div class="track-chords mono">Gmaj7 | Am7 | D9 | Bm7 | E7 | Am7 | D9</div>
+                    <div class="store-row" style="margin-bottom: 0;">
+                        <a href="guitarstudio/?mix=eJytjTELwjAUhP9KuDmDiYr0bRZFFBRBcBGHpBZqJQ0k1aX0v_uCkw7Vwelx7-6-69CAkPsYjdj5hxEb48S1EStI3NhJtwUprSWKNUhPJMIeNGV5BGUjCctSSVxYKsV_e3gjMsByccwAmyKaK-EFqJjHJ4JOHYq05kw9SwUQ78T0EVtT-4Be_pqYu2F_kQ3a-Zf68n_rJagN9_IjeO6f4lBnlQ" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eJytjTELwjAUhP9KuDmDiYr0bRZFFBRBcBGHpBZqJQ0k1aX0v_uCkw7Vwelx7-6-69CAkPsYjdj5hxEb48S1EStI3NhJtwUprSWKNUhPJMIeNGV5BGUjCctSSVxYKsV_e3gjMsByccwAmyKaK-EFqJjHJ4JOHYq05kw9SwUQ78T0EVtT-4Be_pqYu2F_kQ3a-Zf68n_rJagN9_IjeO6f4lBnlQ" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+
+                <article class="track-card">
+                    <div class="track-meta mono"><span>Key of D</span><span>84 BPM &bull; Neo-Soul</span></div>
+                    <h3>Neo-Soul Pocket in D</h3>
+                    <div class="track-chords mono">Dmaj7 | Bm7 | Em7 | A7</div>
+                    <div class="store-row" style="margin-bottom: 0;">
+                        <a href="guitarstudio/?mix=eJyNjksLwjAQhP9KmHME-_KRm6IHD0qh4EU8NDFgW5tAmp5K_7sbi-BF6Gk3M9_OZICBwEXbRWH7F8utarRnlWEHcDRkhekhNimHOkFkHC6HiCJ6XknOghzTsg0GLctg0EzJkUTGCceDyCgmRxZTGQtlFCwpMSFAfgEHsaKA56dIdRC3ASr8oi3rdTigYI4uKOxc1taxXBtfemsqhZFP8L6djR7no7sfUkN41-v_N_fxDQHVXTU" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eJyNjksLwjAQhP9KmHME-_KRm6IHD0qh4EU8NDFgW5tAmp5K_7sbi-BF6Gk3M9_OZICBwEXbRWH7F8utarRnlWEHcDRkhekhNimHOkFkHC6HiCJ6XknOghzTsg0GLctg0EzJkUTGCceDyCgmRxZTGQtlFCwpMSFAfgEHsaKA56dIdRC3ASr8oi3rdTigYI4uKOxc1taxXBtfemsqhZFP8L6djR7no7sfUkN41-v_N_fxDQHVXTU" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+
+                <article class="track-card">
+                    <div class="track-meta mono"><span>Key of C</span><span>88 BPM &bull; Reggae</span></div>
+                    <h3>Reggae Chill Jam in C</h3>
+                    <div class="track-chords mono">Cmaj7 | Am7 | Fmaj7 | G7</div>
+                    <div class="store-row" style="margin-bottom: 0;">
+                        <a href="guitarstudio/?mix=eJyVTj0LwjAQ_Svh5gxatS3ZpKAoCEWhizikNfTDNoU0TqX_3XcK4iLo9O7e191IlhQdTVlqI5Kqblux152orUhI0g0aoycVx5KKHakgkuRSUvMl9gz8ivkARMgCDwErGMKZpBzWAHjNWGDi9L6H4hyNiwXwKaPKIYZ4BRowkDqPVPAXnW4iDpDC4YEZcdBN70RqrNe-t3VBk3yZ193P1s0_vdsPpyHl3d18z1ymB7nQXd0" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eJyVTj0LwjAQ_Svh5gxatS3ZpKAoCEWhizikNfTDNoU0TqX_3XcK4iLo9O7e191IlhQdTVlqI5Kqblux152orUhI0g0aoycVx5KKHakgkuRSUvMl9gz8ivkARMgCDwErGMKZpBzWAHjNWGDi9L6H4hyNiwXwKaPKIYZ4BRowkDqPVPAXnW4iDpDC4YEZcdBN70RqrNe-t3VBk3yZ193P1s0_vdsPpyHl3d18z1ymB7nQXd0" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
             </div>
+
+            <div class="submit-bar">
+                <p>
+                    <strong>Want to share your own backing track here?</strong> Tap <em>Share</em> in Guitar Studio or Guitar Solo and email the link to <a href="mailto:guitarly.app@gmail.com?subject=Community%20Jam%20Track%20Submission" style="color: var(--teal); font-weight: 600;">guitarly.app@gmail.com</a> — my favorite grooves get featured right here for other guitarists to jam over.
+                </p>
+                <a href="mailto:guitarly.app@gmail.com?subject=Community%20Jam%20Track%20Submission&body=Track%20name%3A%20%0AStyle%20%2F%20notes%3A%20%0AShared%20track%20link%3A%20" class="btn btn-secondary" style="padding: 10px 16px; font-size: 0.88rem;">✉️ Send a Track</a>
+            </div>
+
+            <details class="tech-note">
+                <summary>How track sharing works</summary>
+                <p>
+                    Every shared track link packs your chords, tempo, drums, bass, and mixer levels right into the URL (compressed with Zlib + Base64) — so you can text or email a jam track to any bandmate on iOS or Android with no login or cloud account needed.
+                </p>
+            </details>
         </section>
 
-        <!-- 2. The 3 Main Cross-Platform Apps -->
+        <!-- 2. Our Apps on iOS & Android -->
         <section id="apps">
-            <span class="section-label mono">iOS &amp; Android &bull; Free to Start</span>
-            <h2>Pick Your Practice Partner</h2>
+            <span class="section-label mono">Free to Start &bull; One-Time Pro Upgrade &bull; No Ads</span>
+            <h2>Our Apps on iOS &amp; Android</h2>
             <p class="section-intro">
-                All three apps run on both <strong>iPhone/iPad</strong> and <strong>Android</strong> with the same offline SoundFont band engine and zero subscriptions. Pick the one that fits how you like to practice today:
+                Built independently so you can plug in and play offline without monthly subscriptions.
             </p>
 
             <div class="apps-grid">
-                <!-- Guitar Practice -->
                 <article class="app-card">
                     <div class="app-card-head">
-                        <img src="guitarpractice/images/icon.png" alt="Guitar Practice icon" class="app-icon" width="54" height="54" loading="lazy">
-                        <div>
-                            <h3>Guitar Practice</h3>
-                            <div class="app-platforms mono">iOS &amp; Android</div>
-                        </div>
+                        <img src="guitarpractice/images/icon.png" alt="Guitar Practice icon" class="app-icon" width="48" height="48" loading="lazy">
+                        <h3>Guitar Practice</h3>
                     </div>
-                    <div class="best-for">Best for guided lessons, 7 modes &amp; quizzes</div>
                     <p>
-                        Learn to improvise through 28 structured play-along lessons over a live band, with a built-in lead effects pedalboard and quizzes at the end of every lesson.
+                        28 structured play-along lessons covering chords, CAGED pentatonics, blues, and all 7 modes (3NPS) with a live backing band, lead pedalboard, and quizzes.
                     </p>
-                    <ul class="app-bullets">
-                        <li>4 courses, 28 lessons, 216+ guided drills &amp; jams</li>
-                        <li>Chords, all 10 CAGED pentatonics, blues &amp; 3NPS modes</li>
-                        <li>Built-in Octaver, Compressor &amp; Stereo Echo pedalboard</li>
-                    </ul>
                     <div class="store-row">
                         <a href="https://apps.apple.com/app/id6834034307" class="mini-btn" target="_blank" rel="noopener">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.72-.93 2.74 1.01.08 2.02-.49 2.64-1.24z"/></svg>
@@ -943,24 +452,14 @@
                     <a href="guitarpractice/" class="card-link">Explore Guitar Practice &rarr;</a>
                 </article>
 
-                <!-- Guitar Studio -->
                 <article class="app-card">
                     <div class="app-card-head">
-                        <img src="guitarstudio/images/icon.png" alt="Guitar Studio icon" class="app-icon" width="54" height="54" loading="lazy">
-                        <div>
-                            <h3>Guitar Studio</h3>
-                            <div class="app-platforms mono">iOS &amp; Android</div>
-                        </div>
+                        <img src="guitarstudio/images/icon.png" alt="Guitar Studio icon" class="app-icon" width="48" height="48" loading="lazy">
+                        <h3>Guitar Studio</h3>
                     </div>
-                    <div class="best-for studio">Best for custom backing tracks &amp; built-in tuner</div>
                     <p>
-                        Build your own chord progressions in seconds, mix drums, bass, and dual rhythm guitars, tune up with the built-in mic tuner, and share tracks with bandmates.
+                        Build and share custom backing tracks with a virtual rhythm band, dual-rhythm mixer, chord chart import, and a built-in chromatic guitar tuner.
                     </p>
-                    <ul class="app-bullets">
-                        <li>Precision chromatic microphone tuner built right in</li>
-                        <li>Paste chord charts (<code>Am | D7 | G | C</code>) to jam fast</li>
-                        <li>Share custom backing tracks via one-tap link or QR</li>
-                    </ul>
                     <div class="store-row">
                         <a href="https://apps.apple.com/us/app/guitar-studio-backing-tracks/id6811331524" class="mini-btn" target="_blank" rel="noopener">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.72-.93 2.74 1.01.08 2.02-.49 2.64-1.24z"/></svg>
@@ -974,24 +473,14 @@
                     <a href="guitarstudio/" class="card-link">Explore Guitar Studio &rarr;</a>
                 </article>
 
-                <!-- Guitar Solo -->
                 <article class="app-card">
                     <div class="app-card-head">
-                        <img src="guitarsolo/images/icon.png" alt="Guitar Solo icon" class="app-icon" width="54" height="54" loading="lazy">
-                        <div>
-                            <h3>Guitar Solo</h3>
-                            <div class="app-platforms mono">iOS &amp; Android</div>
-                        </div>
+                        <img src="guitarsolo/images/icon.png" alt="Guitar Solo icon" class="app-icon" width="48" height="48" loading="lazy">
+                        <h3>Guitar Solo</h3>
                     </div>
-                    <div class="best-for solo">Best for scale workouts &amp; lead soloing drills</div>
                     <p>
-                        Build fretboard speed, dexterity, and interval instincts with dedicated scale exercises, CAGED &amp; 3NPS modal mapping, and custom backing track loops.
+                        Interactive scale workouts, CAGED &amp; 3NPS modal mapping, live interval tracking, and shareable backing track loops for lead guitarists.
                     </p>
-                    <ul class="app-bullets">
-                        <li>Interactive scale &amp; modal exercises across 24 frets</li>
-                        <li>Live interval tracking (roots, 3rds, 5ths &amp; tensions)</li>
-                        <li>Full track sharing with Guitar Studio &amp; bandmates</li>
-                    </ul>
                     <div class="store-row">
                         <a href="https://apps.apple.com/us/app/guitar-solo-backing-tracks/id6801060836" class="mini-btn" target="_blank" rel="noopener">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.06 1.72-.93 2.74 1.01.08 2.02-.49 2.64-1.24z"/></svg>
@@ -1007,147 +496,20 @@
             </div>
         </section>
 
-        <!-- 3. Free Downloadable Jam Tracks -->
-        <section id="jam-tracks">
-            <span class="section-label mono">Try Track Sharing Live &bull; Bonus Tracks</span>
-            <h2>Free Jam Tracks — Tap to Load Straight Into Your App</h2>
-            <p class="section-intro">
-                Sharing custom tracks is at the heart of <strong>Guitar Studio</strong> and <strong>Guitar Solo</strong>. Tap any bonus track below on your phone or tablet to load it directly into your app via app sharing — no downloads, no accounts, and you can save it to your own track slots.
-            </p>
-
-            <div class="tracks-grid">
-                <article class="track-card">
-                    <div class="track-meta mono"><span>Key of Am</span><span>68 BPM &bull; Slow Blues</span></div>
-                    <h3>Slow Minor Blues in A</h3>
-                    <div class="track-chords mono">Am7 | Dm7 | Am7 | F7 | E7 | Am7</div>
-                    <p class="track-desc">Laid-back 10-bar minor blues with clean arpeggiated guitar and warm Hammond organ pad.</p>
-                    <div class="store-row" style="margin-bottom: 0;">
-                        <a href="guitarstudio/?mix=eJy1Tk0LgkAU_CvLnD2k5gd7MyroEAhCl-iQtpBkK6wrHcT_3qwUdAnq4Gnem5k3bwZoSBRN-xD7WrdGrJpedaLWIoOHG7XszsFCxqmHagcZJB5MDulzPUCmkaMD7rHjOSycQIyolM7IgwudfkClLBg5_WBqybgwJL5Vwze8vkIuCR3kcUA1dUicfaI7t7_K5krbs211XWH0_rauZ7HO03X7s3Mzx_vPUAVpTa--35zGJ06LpiM" class="mini-btn">🎛️ Guitar Studio</a>
-                        <a href="guitarsolo/?mix=eJy1Tk0LgkAU_CvLnD2k5gd7MyroEAhCl-iQtpBkK6wrHcT_3qwUdAnq4Gnem5k3bwZoSBRN-xD7WrdGrJpedaLWIoOHG7XszsFCxqmHagcZJB5MDulzPUCmkaMD7rHjOSycQIyolM7IgwudfkClLBg5_WBqybgwJL5Vwze8vkIuCR3kcUA1dUicfaI7t7_K5krbs211XWH0_rauZ7HO03X7s3Mzx_vPUAVpTa--35zGJ06LpiM" class="mini-btn">🎸 Guitar Solo</a>
-                    </div>
-                </article>
-
-                <article class="track-card">
-                    <div class="track-meta mono"><span>Key of Bm</span><span>104 BPM &bull; Funk</span></div>
-                    <h3>Funky Dorian in Bm</h3>
-                    <div class="track-chords mono">Bm7 | E9 | Bm7 | E9</div>
-                    <p class="track-desc">Tight funk scratch guitar, electric piano, and slap bass — ideal for B Dorian soloing.</p>
-                    <div class="store-row" style="margin-bottom: 0;">
-                        <a href="guitarstudio/?mix=eJyVjr0KwkAQhF8lTH1F_kx0S1EhnSDYiIWJAUPwhEtSSMi7O3tJZSFYze18c7M7wkJwGGz7DnYv19xs0Nhg-4RBS-AfPSQKU4OqgMS5gTvSWHE-Q9aqRQxJ1acm6lMzglKDNO4MRrEap2UZW0u2JRnVw5DffUn1mDs6yGVE5W_INe5pp_NyKCYzB_ab3_yvghrSu6H-Tl6nDzDiS3o" class="mini-btn">🎛️ Guitar Studio</a>
-                        <a href="guitarsolo/?mix=eJyVjr0KwkAQhF8lTH1F_kx0S1EhnSDYiIWJAUPwhEtSSMi7O3tJZSFYze18c7M7wkJwGGz7DnYv19xs0Nhg-4RBS-AfPSQKU4OqgMS5gTvSWHE-Q9aqRQxJ1acm6lMzglKDNO4MRrEap2UZW0u2JRnVw5DffUn1mDs6yGVE5W_INe5pp_NyKCYzB_ab3_yvghrSu6H-Tl6nDzDiS3o" class="mini-btn">🎸 Guitar Solo</a>
-                    </div>
-                </article>
-
-                <article class="track-card">
-                    <div class="track-meta mono"><span>Key of E</span><span>118 BPM &bull; Shuffle</span></div>
-                    <h3>Classic Rock Shuffle in E</h3>
-                    <div class="track-chords mono">E7 | E7 | A7 | E7 | B7 | A7 | E7 | B7</div>
-                    <p class="track-desc">Driving overdrive rock chugs and boogie bass for classic E minor/major pentatonic licks.</p>
-                    <div class="store-row" style="margin-bottom: 0;">
-                        <a href="guitarstudio/?mix=eJzNjT0PgjAURf9Kc-cOgh9gNzEODiZEEhfjALVAA2kTWibCf_cVZwcHE6ebk3vPexMMBI596ZyW7Gplx4p2rOteMW3YCRwd9SE9RBSlHPIMEe85hpyS8AaRbjkqwh3HkzCKE-KCvMzaRiuSK5LWG8qlXpENQSjb9w0HcZ8gw6ckrJfSBWQXbezAcmV86a3REjP_dnn4wc3sb74rCD-M6rPzmF_5RYcA" class="mini-btn">🎛️ Guitar Studio</a>
-                        <a href="guitarsolo/?mix=eJzNjT0PgjAURf9Kc-cOgh9gNzEODiZEEhfjALVAA2kTWibCf_cVZwcHE6ebk3vPexMMBI596ZyW7Gplx4p2rOteMW3YCRwd9SE9RBSlHPIMEe85hpyS8AaRbjkqwh3HkzCKE-KCvMzaRiuSK5LWG8qlXpENQSjb9w0HcZ8gw6ckrJfSBWQXbezAcmV86a3REjP_dnn4wc3sb74rCD-M6rPzmF_5RYcA" class="mini-btn">🎸 Guitar Solo</a>
-                    </div>
-                </article>
-
-                <article class="track-card">
-                    <div class="track-meta mono"><span>Key of G</span><span>122 BPM &bull; Bossa</span></div>
-                    <h3>Bossa Nova Jam in G</h3>
-                    <div class="track-chords mono">Gmaj7 | Am7 | D9 | Bm7 | E7 | Am7 | D9</div>
-                    <p class="track-desc">Nylon-string chords, acoustic bass, and smooth bossa nova drums for melodic chord-tone lines.</p>
-                    <div class="store-row" style="margin-bottom: 0;">
-                        <a href="guitarstudio/?mix=eJytjTELwjAUhP9KuDmDiYr0bRZFFBRBcBGHpBZqJQ0k1aX0v_uCkw7Vwelx7-6-69CAkPsYjdj5hxEb48S1EStI3NhJtwUprSWKNUhPJMIeNGV5BGUjCctSSVxYKsV_e3gjMsByccwAmyKaK-EFqJjHJ4JOHYq05kw9SwUQ78T0EVtT-4Be_pqYu2F_kQ3a-Zf68n_rJagN9_IjeO6f4lBnlQ" class="mini-btn">🎛️ Guitar Studio</a>
-                        <a href="guitarsolo/?mix=eJytjTELwjAUhP9KuDmDiYr0bRZFFBRBcBGHpBZqJQ0k1aX0v_uCkw7Vwelx7-6-69CAkPsYjdj5hxEb48S1EStI3NhJtwUprSWKNUhPJMIeNGV5BGUjCctSSVxYKsV_e3gjMsByccwAmyKaK-EFqJjHJ4JOHYq05kw9SwUQ78T0EVtT-4Be_pqYu2F_kQ3a-Zf68n_rJagN9_IjeO6f4lBnlQ" class="mini-btn">🎸 Guitar Solo</a>
-                    </div>
-                </article>
-
-                <article class="track-card">
-                    <div class="track-meta mono"><span>Key of D</span><span>84 BPM &bull; Neo-Soul</span></div>
-                    <h3>Neo-Soul Pocket in D</h3>
-                    <div class="track-chords mono">Dmaj7 | Bm7 | Em7 | A7</div>
-                    <p class="track-desc">Lush Rhodes comping, subtle synth pad, and boom-bap groove for expressive double stops.</p>
-                    <div class="store-row" style="margin-bottom: 0;">
-                        <a href="guitarstudio/?mix=eJyNjksLwjAQhP9KmHME-_KRm6IHD0qh4EU8NDFgW5tAmp5K_7sbi-BF6Gk3M9_OZICBwEXbRWH7F8utarRnlWEHcDRkhekhNimHOkFkHC6HiCJ6XknOghzTsg0GLctg0EzJkUTGCceDyCgmRxZTGQtlFCwpMSFAfgEHsaKA56dIdRC3ASr8oi3rdTigYI4uKOxc1taxXBtfemsqhZFP8L6djR7no7sfUkN41-v_N_fxDQHVXTU" class="mini-btn">🎛️ Guitar Studio</a>
-                        <a href="guitarsolo/?mix=eJyNjksLwjAQhP9KmHME-_KRm6IHD0qh4EU8NDFgW5tAmp5K_7sbi-BF6Gk3M9_OZICBwEXbRWH7F8utarRnlWEHcDRkhekhNimHOkFkHC6HiCJ6XknOghzTsg0GLctg0EzJkUTGCceDyCgmRxZTGQtlFCwpMSFAfgEHsaKA56dIdRC3ASr8oi3rdTigYI4uKOxc1taxXBtfemsqhZFP8L6djR7no7sfUkN41-v_N_fxDQHVXTU" class="mini-btn">🎸 Guitar Solo</a>
-                    </div>
-                </article>
-
-                <article class="track-card">
-                    <div class="track-meta mono"><span>Key of C</span><span>88 BPM &bull; Reggae</span></div>
-                    <h3>Reggae Chill Jam in C</h3>
-                    <div class="track-chords mono">Cmaj7 | Am7 | Fmaj7 | G7</div>
-                    <p class="track-desc">Offbeat guitar skanks, organ bubbles, and deep reggae bass — relaxed groove for major pentatonics.</p>
-                    <div class="store-row" style="margin-bottom: 0;">
-                        <a href="guitarstudio/?mix=eJyVTj0LwjAQ_Svh5gxatS3ZpKAoCEWhizikNfTDNoU0TqX_3XcK4iLo9O7e191IlhQdTVlqI5Kqblux152orUhI0g0aoycVx5KKHakgkuRSUvMl9gz8ivkARMgCDwErGMKZpBzWAHjNWGDi9L6H4hyNiwXwKaPKIYZ4BRowkDqPVPAXnW4iDpDC4YEZcdBN70RqrNe-t3VBk3yZ193P1s0_vdsPpyHl3d18z1ymB7nQXd0" class="mini-btn">🎛️ Guitar Studio</a>
-                        <a href="guitarsolo/?mix=eJyVTj0LwjAQ_Svh5gxatS3ZpKAoCEWhizikNfTDNoU0TqX_3XcK4iLo9O7e191IlhQdTVlqI5Kqblux152orUhI0g0aoycVx5KKHakgkuRSUvMl9gz8ivkARMgCDwErGMKZpBzWAHjNWGDi9L6H4hyNiwXwKaPKIYZ4BRowkDqPVPAXnW4iDpDC4YEZcdBN70RqrNe-t3VBk3yZ193P1s0_vdsPpyHl3d18z1ymB7nQXd0" class="mini-btn">🎸 Guitar Solo</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- 4. Track Sharing & Indie Story -->
-        <section id="sharing">
-            <div class="two-col">
-                <div class="panel-card">
-                    <span class="section-label mono">Jam Together</span>
-                    <h3>One-Tap Backing Track Sharing</h3>
-                    <p>
-                        Made a fun chord progression in <strong>Guitar Studio</strong> or <strong>Guitar Solo</strong>? Send it to a bandmate or guitar student as a simple link or QR code — it opens straight in their app on iOS or Android.
-                    </p>
-                    <ul>
-                        <li>No accounts, cloud logins, or servers needed — the whole track lives inside the link</li>
-                        <li>Works across iPhone, iPad, and Android between Guitar Studio and Guitar Solo (plus legacy Android apps)</li>
-                        <li>Great for teachers sending practice loops to students</li>
-                    </ul>
-                    <details class="tech-note">
-                        <summary>How track links work under the hood</summary>
-                        <p style="margin-top: 8px; margin-bottom: 6px;">
-                            Chords, tempo, and band settings are compressed with Zlib into URL-safe Base64 and passed via <code>?mix=</code>:
-                        </p>
-                        <div class="code-block mono">
-                            https://guitarists-collaboration.github.io/guitarstudio?mix=&lt;payload&gt;<br>
-                            https://guitarists-collaboration.github.io/guitarsolo?mix=&lt;payload&gt;
-                        </div>
-                    </details>
-                </div>
-
-                <div id="about" class="panel-card">
-                    <span class="section-label mono">Independent Project</span>
-                    <h3>Why I Built These Apps</h3>
-                    <p>
-                        Big music apps increasingly lock basic guitar practice behind steep monthly subscriptions, ads, and logins. I built these tools independently so guitarists can open their phone, hear a real backing band, and just play.
-                    </p>
-                    <ul>
-                        <li><strong>Free to start</strong> — no ads, no tracking, no account wall</li>
-                        <li><strong>One-time Pro upgrade</strong> — buy once, keep forever</li>
-                        <li><strong>Direct support</strong> — have a feature idea or bug report? Email <a href="mailto:guitarly.app@gmail.com" style="color: var(--teal);">guitarly.app@gmail.com</a> — I read every message</li>
-                    </ul>
-                    <div class="store-row" style="margin-bottom: 0; margin-top: 14px;">
-                        <a href="https://www.youtube.com/@guitarlyApp" class="mini-btn" target="_blank" rel="noopener">▶ Watch Tutorials on YouTube</a>
-                        <a href="mailto:guitarly.app@gmail.com?subject=Guitarists%20Collaboration%20Feedback" class="mini-btn">✉️ Say Hello / Feedback</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. Legacy Android Apps -->
+        <!-- 3. Free Browser Chord Identifier -->
         <section style="padding: 36px 0;">
-            <div class="legacy-strip">
+            <div class="tool-bar">
                 <div>
-                    <strong style="color: var(--text-primary); font-size: 0.92rem;">Looking for our earlier Android-only apps?</strong>
-                    <p>
-                        <strong>Guitarly</strong> and <strong>Guitar Soloist</strong> remain available on Google Play and still support shared track links. For new setups (especially on iOS &amp; iPad), we recommend the 3 main apps above.
-                    </p>
+                    <span class="section-label mono" style="margin-bottom: 4px;">Free Browser Tool &bull; No Download</span>
+                    <h2 style="font-size: 1.45rem; margin-bottom: 0;">Interactive 24-Fret Chord Identifier</h2>
+                    <p>Tap any fingerings on the neck to name mystery chords, hear them strummed, check alternate tunings &amp; inversions, or send them straight into your app.</p>
                 </div>
-                <div class="legacy-links">
-                    <a href="guitarly/" class="mini-btn">🎵 Guitarly (Android)</a>
-                    <a href="guitarsoloist/" class="mini-btn">⚡ Guitar Soloist (Android)</a>
-                </div>
+                <a href="chord-identifier.html" class="btn btn-primary">🎸 Open Chord Finder &rarr;</a>
             </div>
         </section>
 
     </main>
 
-    <!-- Footer -->
     <footer>
         <div class="container footer-inner">
             <p>&copy; 2026 Guitarists Collaboration &bull; Independent Guitar Practice Tools</p>
@@ -1156,6 +518,7 @@
                 <li><a href="guitarpractice/">Guitar Practice</a></li>
                 <li><a href="guitarstudio/">Guitar Studio</a></li>
                 <li><a href="guitarsolo/">Guitar Solo</a></li>
+                <li><a href="https://www.youtube.com/@guitarlyApp" target="_blank" rel="noopener">YouTube</a></li>
                 <li><a href="privacy.html">Privacy Policy</a></li>
                 <li><a href="terms.html">Terms</a></li>
                 <li><a href="mailto:guitarly.app@gmail.com">Contact</a></li>
@@ -1175,10 +538,8 @@
 
             const encodedMix = encodeURIComponent(mix);
             const apps = [
-                { name: 'Open in Guitar Studio (iOS & Android)', path: 'guitarstudio/', primary: true },
-                { name: 'Open in Guitar Solo (iOS & Android)', path: 'guitarsolo/', primary: false },
-                { name: 'Guitarly (Android)', path: 'guitarly/', primary: false },
-                { name: 'Guitar Soloist (Android)', path: 'guitarsoloist/', primary: false }
+                { name: 'Open in Guitar Studio', path: 'guitarstudio/', primary: true },
+                { name: 'Open in Guitar Solo', path: 'guitarsolo/', primary: false }
             ];
 
             actions.innerHTML = apps.map(app => `
