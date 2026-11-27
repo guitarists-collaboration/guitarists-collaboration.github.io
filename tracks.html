@@ -113,10 +113,54 @@
         .submit-note {
             background: var(--surface);
             border: 1px solid var(--rule);
-            padding: 18px 20px;
+            padding: 22px 24px;
             font-size: 0.94rem;
             color: var(--ink-muted);
         }
+        .submit-note h2 { font-size: 1.35rem; margin-bottom: 8px; }
+        .submit-note p { margin-bottom: 14px; }
+        .submit-form { display: grid; gap: 12px; }
+        .submit-form label { display: block; font-size: 0.86rem; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+        .submit-field {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--rule);
+            padding: 9px 12px;
+            color: var(--ink);
+            font-size: 0.92rem;
+            font-family: inherit;
+        }
+        .submit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .preview-box {
+            display: none;
+            background: var(--bg);
+            border: 1px solid var(--rule);
+            border-left: 3px solid var(--accent);
+            padding: 12px 14px;
+            font-size: 0.88rem;
+        }
+        .preview-box.error { border-left-color: #b91c1c; color: #b91c1c; }
+        .preview-chords {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            margin-top: 4px;
+        }
+        .submit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 4px; }
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid var(--ink);
+            color: var(--ink);
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        @media (max-width: 600px) { .submit-row { grid-template-columns: 1fr; } }
 
         .empty-state { display: none; padding: 32px 0; color: var(--ink-muted); }
 
@@ -735,9 +779,38 @@
             </ul>
         </section>
 
-        <section>
+        <section id="submit">
             <div class="submit-note">
-                Have a backing track to share with fellow musicians? Tap <em>Share</em> in Guitar Studio or Guitar Solo and email the link to <a href="mailto:guitarly.app@gmail.com?subject=Community%20Jam%20Track%20Submission&body=Track%20name%3A%20%0AStyle%20%2F%20notes%3A%20%0AShared%20track%20link%3A%20">guitarly.app@gmail.com</a>.
+                <h2>Share a Track with the Library</h2>
+                <p>
+                    Built a backing track other guitarists would enjoy — especially <strong>Jazz, Rock, or Blues standards</strong>? Tap <em>Share</em> in Guitar Studio or Guitar Solo, paste the link below, and we'll format the email for you.
+                </p>
+                <div class="submit-form">
+                    <div>
+                        <label for="submit-link">Shared track link</label>
+                        <input type="url" id="submit-link" class="submit-field" placeholder="https://guitarists-collaboration.github.io/guitarstudio?mix=...">
+                    </div>
+                    <div id="submit-preview" class="preview-box" aria-live="polite"></div>
+                    <div class="submit-row">
+                        <div>
+                            <label for="submit-category">Category</label>
+                            <select id="submit-category" class="submit-field">
+                                <option value="Blues Standard">Blues Standard</option>
+                                <option value="Jazz Standard">Jazz Standard</option>
+                                <option value="Rock Standard">Rock Standard</option>
+                                <option value="Sample Track">Sample Track</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="submit-notes">Optional note (style, feel, or credit)</label>
+                            <input type="text" id="submit-notes" class="submit-field" placeholder="e.g. Slow 12/8 shuffle, by Alex">
+                        </div>
+                    </div>
+                    <div class="submit-actions">
+                        <a id="submit-mailto" href="mailto:guitarly.app@gmail.com?subject=Community%20Track%20Submission" class="btn-outline">Open Pre-Filled Email &rarr;</a>
+                        <button type="button" id="submit-copy" class="btn-outline" style="border-color: var(--rule); color: var(--ink-muted);">Copy Email Text</button>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -778,6 +851,132 @@
                 });
                 if (emptyState) emptyState.style.display = visibleTotal === 0 ? 'block' : 'none';
             });
+        })();
+
+        // Client-side ?mix= link decoder & pre-filled email builder
+        (function () {
+            const linkEl = document.getElementById('submit-link');
+            const catEl = document.getElementById('submit-category');
+            const notesEl = document.getElementById('submit-notes');
+            const previewEl = document.getElementById('submit-preview');
+            const mailtoEl = document.getElementById('submit-mailto');
+            const copyBtn = document.getElementById('submit-copy');
+            if (!linkEl) return;
+
+            let decodedTrack = null;
+
+            async function inflateBytes(bytes, format) {
+                const ds = new DecompressionStream(format);
+                const writer = ds.writable.getWriter();
+                writer.write(bytes);
+                writer.close();
+                const buf = await new Response(ds.readable).arrayBuffer();
+                return new TextDecoder().decode(buf);
+            }
+
+            async function decodeMixFromInput(raw) {
+                const trimmed = raw.trim();
+                if (!trimmed) return null;
+                let mix = '';
+                try {
+                    const u = new URL(trimmed);
+                    mix = u.searchParams.get('mix') || u.searchParams.get('data') || '';
+                } catch (_) {
+                    const m = trimmed.match(/[?&](?:mix|data)=([A-Za-z0-9_-]+)/);
+                    mix = m ? m[1] : (/^[A-Za-z0-9_-]{20,}$/.test(trimmed) ? trimmed : '');
+                }
+                if (!mix) throw new Error('Could not find a ?mix= parameter in that link.');
+                let b64 = mix.replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                const bin = atob(b64);
+                const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+
+                let jsonText = '';
+                if (typeof DecompressionStream !== 'undefined') {
+                    try {
+                        jsonText = await inflateBytes(bytes, 'deflate');
+                    } catch (_) {
+                        try {
+                            jsonText = await inflateBytes(bytes, 'deflate-raw');
+                        } catch (_) {
+                            jsonText = new TextDecoder().decode(bytes);
+                        }
+                    }
+                } else {
+                    jsonText = new TextDecoder().decode(bytes);
+                }
+                const obj = JSON.parse(jsonText);
+                const cs = (obj.cs || obj.chordScale || []).filter(c => !c.ir && c.c !== 'MIX');
+                return {
+                    name: obj.cn || obj.n || obj.name || 'Untitled Track',
+                    key: obj.k || obj.key || 'C',
+                    tempo: obj.t || obj.tempo || 120,
+                    chords: cs.slice(0, 8).map(c => c.c || c.chord).join(' | ') + (cs.length > 8 ? ' ...' : ''),
+                    mix
+                };
+            }
+
+            function buildEmail() {
+                const cat = catEl.value;
+                const notes = notesEl.value.trim();
+                const link = linkEl.value.trim();
+                const title = decodedTrack ? decodedTrack.name : 'New Track';
+                const subject = `Community Track (${cat}): ${title}`;
+                const lines = [
+                    `Category: ${cat}`,
+                    decodedTrack ? `Track: ${decodedTrack.name} (${decodedTrack.key}, ${decodedTrack.tempo} BPM)` : null,
+                    decodedTrack && decodedTrack.chords ? `Chords: ${decodedTrack.chords}` : null,
+                    notes ? `Notes: ${notes}` : null,
+                    '',
+                    `Shared Link: ${link || '(paste link here)'}`
+                ].filter(l => l !== null);
+                const body = lines.join('\n');
+                mailtoEl.href = `mailto:guitarly.app@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                return `To: guitarly.app@gmail.com\nSubject: ${subject}\n\n${body}`;
+            }
+
+            async function updatePreview() {
+                const raw = linkEl.value.trim();
+                if (!raw) {
+                    decodedTrack = null;
+                    previewEl.style.display = 'none';
+                    buildEmail();
+                    return;
+                }
+                try {
+                    decodedTrack = await decodeMixFromInput(raw);
+                    previewEl.classList.remove('error');
+                    previewEl.style.display = 'block';
+                    previewEl.innerHTML = '';
+                    const strong = document.createElement('strong');
+                    strong.textContent = `${decodedTrack.name} (${decodedTrack.key} · ${decodedTrack.tempo} BPM)`;
+                    const chordsDiv = document.createElement('div');
+                    chordsDiv.className = 'preview-chords';
+                    chordsDiv.textContent = decodedTrack.chords || 'Track decoded successfully';
+                    previewEl.appendChild(strong);
+                    previewEl.appendChild(chordsDiv);
+                } catch (err) {
+                    decodedTrack = null;
+                    previewEl.classList.add('error');
+                    previewEl.style.display = 'block';
+                    previewEl.textContent = 'Could not decode that link yet — make sure you pasted the full Share link from Guitar Studio or Guitar Solo.';
+                }
+                buildEmail();
+            }
+
+            linkEl.addEventListener('input', updatePreview);
+            catEl.addEventListener('change', buildEmail);
+            notesEl.addEventListener('input', buildEmail);
+            copyBtn.addEventListener('click', async () => {
+                const text = buildEmail();
+                try {
+                    await navigator.clipboard.writeText(text);
+                    const orig = copyBtn.textContent;
+                    copyBtn.textContent = 'Copied to Clipboard';
+                    setTimeout(() => { copyBtn.textContent = orig; }, 2000);
+                } catch (_) {}
+            });
+            buildEmail();
         })();
     </script>
 </body>
