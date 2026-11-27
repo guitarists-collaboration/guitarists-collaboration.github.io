@@ -610,6 +610,62 @@
             text-decoration: underline;
         }
 
+        /* Jam Tracks Grid */
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .track-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .track-card:hover {
+            border-color: var(--border-teal);
+            transform: translateY(-2px);
+        }
+
+        .track-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.74rem;
+            color: var(--teal);
+            margin-bottom: 8px;
+        }
+
+        .track-card h3 {
+            font-size: 1.12rem;
+            margin-bottom: 6px;
+        }
+
+        .track-chords {
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .track-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            flex-grow: 1;
+        }
+
         /* Track Sharing & Indie Note */
         .two-col {
             display: grid;
@@ -741,7 +797,8 @@
         }
 
         @media (max-width: 960px) {
-            .apps-grid {
+            .apps-grid,
+            .tracks-grid {
                 grid-template-columns: 1fr;
             }
             .tool-spotlight,
@@ -775,9 +832,9 @@
             </a>
             <ul class="nav-links">
                 <li><a href="#apps">The 3 Apps</a></li>
+                <li><a href="#jam-tracks">Free Jam Tracks</a></li>
                 <li><a href="#sharing">Track Sharing</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="https://www.youtube.com/@guitarlyApp" target="_blank" rel="noopener">YouTube</a></li>
                 <li><a href="chord-identifier.html" class="nav-pill">🎸 Free Chord Finder</a></li>
             </ul>
         </div>
@@ -950,7 +1007,84 @@
             </div>
         </section>
 
-        <!-- 3. Track Sharing & Indie Story -->
+        <!-- 3. Free Downloadable Jam Tracks -->
+        <section id="jam-tracks">
+            <span class="section-label mono">Try Track Sharing Live &bull; Bonus Tracks</span>
+            <h2>Free Jam Tracks — Tap to Load Straight Into Your App</h2>
+            <p class="section-intro">
+                Sharing custom tracks is at the heart of <strong>Guitar Studio</strong> and <strong>Guitar Solo</strong>. Tap any bonus track below on your phone or tablet to load it directly into your app via app sharing — no downloads, no accounts, and you can save it to your own track slots.
+            </p>
+
+            <div class="tracks-grid">
+                <article class="track-card">
+                    <div class="track-meta mono"><span>Key of Am</span><span>68 BPM &bull; Slow Blues</span></div>
+                    <h3>Slow Minor Blues in A</h3>
+                    <div class="track-chords mono">Am7 | Dm7 | Am7 | F7 | E7 | Am7</div>
+                    <p class="track-desc">Laid-back 10-bar minor blues with clean arpeggiated guitar and warm Hammond organ pad.</p>
+                    <div class="store-row" style="margin-bottom: 0;">
+                        <a href="guitarstudio/?mix=eJy1Tk0LgkAU_CvLnD2k5gd7MyroEAhCl-iQtpBkK6wrHcT_3qwUdAnq4Gnem5k3bwZoSBRN-xD7WrdGrJpedaLWIoOHG7XszsFCxqmHagcZJB5MDulzPUCmkaMD7rHjOSycQIyolM7IgwudfkClLBg5_WBqybgwJL5Vwze8vkIuCR3kcUA1dUicfaI7t7_K5krbs211XWH0_rauZ7HO03X7s3Mzx_vPUAVpTa--35zGJ06LpiM" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eJy1Tk0LgkAU_CvLnD2k5gd7MyroEAhCl-iQtpBkK6wrHcT_3qwUdAnq4Gnem5k3bwZoSBRN-xD7WrdGrJpedaLWIoOHG7XszsFCxqmHagcZJB5MDulzPUCmkaMD7rHjOSycQIyolM7IgwudfkClLBg5_WBqybgwJL5Vwze8vkIuCR3kcUA1dUicfaI7t7_K5krbs211XWH0_rauZ7HO03X7s3Mzx_vPUAVpTa--35zGJ06LpiM" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+
+                <article class="track-card">
+                    <div class="track-meta mono"><span>Key of Bm</span><span>104 BPM &bull; Funk</span></div>
+                    <h3>Funky Dorian in Bm</h3>
+                    <div class="track-chords mono">Bm7 | E9 | Bm7 | E9</div>
+                    <p class="track-desc">Tight funk scratch guitar, electric piano, and slap bass — ideal for B Dorian soloing.</p>
+                    <div class="store-row" style="margin-bottom: 0;">
+                        <a href="guitarstudio/?mix=eJyVjr0KwkAQhF8lTH1F_kx0S1EhnSDYiIWJAUPwhEtSSMi7O3tJZSFYze18c7M7wkJwGGz7DnYv19xs0Nhg-4RBS-AfPSQKU4OqgMS5gTvSWHE-Q9aqRQxJ1acm6lMzglKDNO4MRrEap2UZW0u2JRnVw5DffUn1mDs6yGVE5W_INe5pp_NyKCYzB_ab3_yvghrSu6H-Tl6nDzDiS3o" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eJyVjr0KwkAQhF8lTH1F_kx0S1EhnSDYiIWJAUPwhEtSSMi7O3tJZSFYze18c7M7wkJwGGz7DnYv19xs0Nhg-4RBS-AfPSQKU4OqgMS5gTvSWHE-Q9aqRQxJ1acm6lMzglKDNO4MRrEap2UZW0u2JRnVw5DffUn1mDs6yGVE5W_INe5pp_NyKCYzB_ab3_yvghrSu6H-Tl6nDzDiS3o" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+
+                <article class="track-card">
+                    <div class="track-meta mono"><span>Key of E</span><span>118 BPM &bull; Shuffle</span></div>
+                    <h3>Classic Rock Shuffle in E</h3>
+                    <div class="track-chords mono">E7 | E7 | A7 | E7 | B7 | A7 | E7 | B7</div>
+                    <p class="track-desc">Driving overdrive rock chugs and boogie bass for classic E minor/major pentatonic licks.</p>
+                    <div class="store-row" style="margin-bottom: 0;">
+                        <a href="guitarstudio/?mix=eJzNjT0PgjAURf9Kc-cOgh9gNzEODiZEEhfjALVAA2kTWibCf_cVZwcHE6ebk3vPexMMBI596ZyW7Gplx4p2rOteMW3YCRwd9SE9RBSlHPIMEe85hpyS8AaRbjkqwh3HkzCKE-KCvMzaRiuSK5LWG8qlXpENQSjb9w0HcZ8gw6ckrJfSBWQXbezAcmV86a3REjP_dnn4wc3sb74rCD-M6rPzmF_5RYcA" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eJzNjT0PgjAURf9Kc-cOgh9gNzEODiZEEhfjALVAA2kTWibCf_cVZwcHE6ebk3vPexMMBI596ZyW7Gplx4p2rOteMW3YCRwd9SE9RBSlHPIMEe85hpyS8AaRbjkqwh3HkzCKE-KCvMzaRiuSK5LWG8qlXpENQSjb9w0HcZ8gw6ckrJfSBWQXbezAcmV86a3REjP_dnn4wc3sb74rCD-M6rPzmF_5RYcA" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+
+                <article class="track-card">
+                    <div class="track-meta mono"><span>Key of G</span><span>122 BPM &bull; Bossa</span></div>
+                    <h3>Bossa Nova Jam in G</h3>
+                    <div class="track-chords mono">Gmaj7 | Am7 | D9 | Bm7 | E7 | Am7 | D9</div>
+                    <p class="track-desc">Nylon-string chords, acoustic bass, and smooth bossa nova drums for melodic chord-tone lines.</p>
+                    <div class="store-row" style="margin-bottom: 0;">
+                        <a href="guitarstudio/?mix=eJytjTELwjAUhP9KuDmDiYr0bRZFFBRBcBGHpBZqJQ0k1aX0v_uCkw7Vwelx7-6-69CAkPsYjdj5hxEb48S1EStI3NhJtwUprSWKNUhPJMIeNGV5BGUjCctSSVxYKsV_e3gjMsByccwAmyKaK-EFqJjHJ4JOHYq05kw9SwUQ78T0EVtT-4Be_pqYu2F_kQ3a-Zf68n_rJagN9_IjeO6f4lBnlQ" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eJytjTELwjAUhP9KuDmDiYr0bRZFFBRBcBGHpBZqJQ0k1aX0v_uCkw7Vwelx7-6-69CAkPsYjdj5hxEb48S1EStI3NhJtwUprSWKNUhPJMIeNGV5BGUjCctSSVxYKsV_e3gjMsByccwAmyKaK-EFqJjHJ4JOHYq05kw9SwUQ78T0EVtT-4Be_pqYu2F_kQ3a-Zf68n_rJagN9_IjeO6f4lBnlQ" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+
+                <article class="track-card">
+                    <div class="track-meta mono"><span>Key of D</span><span>84 BPM &bull; Neo-Soul</span></div>
+                    <h3>Neo-Soul Pocket in D</h3>
+                    <div class="track-chords mono">Dmaj7 | Bm7 | Em7 | A7</div>
+                    <p class="track-desc">Lush Rhodes comping, subtle synth pad, and boom-bap groove for expressive double stops.</p>
+                    <div class="store-row" style="margin-bottom: 0;">
+                        <a href="guitarstudio/?mix=eJyNjksLwjAQhP9KmHME-_KRm6IHD0qh4EU8NDFgW5tAmp5K_7sbi-BF6Gk3M9_OZICBwEXbRWH7F8utarRnlWEHcDRkhekhNimHOkFkHC6HiCJ6XknOghzTsg0GLctg0EzJkUTGCceDyCgmRxZTGQtlFCwpMSFAfgEHsaKA56dIdRC3ASr8oi3rdTigYI4uKOxc1taxXBtfemsqhZFP8L6djR7no7sfUkN41-v_N_fxDQHVXTU" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eJyNjksLwjAQhP9KmHME-_KRm6IHD0qh4EU8NDFgW5tAmp5K_7sbi-BF6Gk3M9_OZICBwEXbRWH7F8utarRnlWEHcDRkhekhNimHOkFkHC6HiCJ6XknOghzTsg0GLctg0EzJkUTGCceDyCgmRxZTGQtlFCwpMSFAfgEHsaKA56dIdRC3ASr8oi3rdTigYI4uKOxc1taxXBtfemsqhZFP8L6djR7no7sfUkN41-v_N_fxDQHVXTU" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+
+                <article class="track-card">
+                    <div class="track-meta mono"><span>Key of C</span><span>88 BPM &bull; Reggae</span></div>
+                    <h3>Reggae Chill Jam in C</h3>
+                    <div class="track-chords mono">Cmaj7 | Am7 | Fmaj7 | G7</div>
+                    <p class="track-desc">Offbeat guitar skanks, organ bubbles, and deep reggae bass — relaxed groove for major pentatonics.</p>
+                    <div class="store-row" style="margin-bottom: 0;">
+                        <a href="guitarstudio/?mix=eJyVTj0LwjAQ_Svh5gxatS3ZpKAoCEWhizikNfTDNoU0TqX_3XcK4iLo9O7e191IlhQdTVlqI5Kqblux152orUhI0g0aoycVx5KKHakgkuRSUvMl9gz8ivkARMgCDwErGMKZpBzWAHjNWGDi9L6H4hyNiwXwKaPKIYZ4BRowkDqPVPAXnW4iDpDC4YEZcdBN70RqrNe-t3VBk3yZ193P1s0_vdsPpyHl3d18z1ymB7nQXd0" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eJyVTj0LwjAQ_Svh5gxatS3ZpKAoCEWhizikNfTDNoU0TqX_3XcK4iLo9O7e191IlhQdTVlqI5Kqblux152orUhI0g0aoycVx5KKHakgkuRSUvMl9gz8ivkARMgCDwErGMKZpBzWAHjNWGDi9L6H4hyNiwXwKaPKIYZ4BRowkDqPVPAXnW4iDpDC4YEZcdBN70RqrNe-t3VBk3yZ193P1s0_vdsPpyHl3d18z1ymB7nQXd0" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. Track Sharing & Indie Story -->
         <section id="sharing">
             <div class="two-col">
                 <div class="panel-card">
