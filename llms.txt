@@ -1,0 +1,31 @@
+# Guitarists Collaboration
+
+> Independent guitar practice apps, backing-track companions, and free browser tools for guitarists on iOS, iPadOS, Android, and the web. Ad-free, offline-capable, zero accounts required, and no recurring subscriptions.
+
+## Featured Apps
+
+- [Guitar Practice: Improvisation](https://guitarists-collaboration.github.io/guitarpractice/): Guided guitar improvisation and theory trainer with 4 structured courses, 28 play-along lessons, 216+ interactive sessions, a live animated 24-fret fretboard, backing band mixer, built-in lead pedalboard (Octaver, Compressor, Stereo Echo), CAGED pentatonics, blues, all 7 modes (3-notes-per-string), and 28 interactive quizzes. Free to start with a one-time Pro upgrade (no subscription).
+  - iOS / iPadOS (App Store): https://apps.apple.com/app/id6834034307
+  - Android (Google Play): https://play.google.com/store/apps/details?id=g9.smt.guitarly.practice
+- [Guitar Studio](https://guitarists-collaboration.github.io/guitarstudio/): Interactive backing track partner with a built-in precision chromatic microphone tuner, virtual rhythm band, dual-rhythm panning, studio mixer, 24-fret chord/scale visualizer, AI quick chord import, and cross-app track sharing.
+  - iOS / iPadOS (App Store): https://apps.apple.com/us/app/guitar-studio-backing-tracks/id6811331524
+  - Android (Google Play): https://play.google.com/store/apps/details?id=g9.smt.guitarStudio
+- [Guitar Solo](https://guitarists-collaboration.github.io/guitarsolo/): Lead guitar soloing and interactive scale exercises across CAGED, 3NPS, and all 7 modes with real-time interval degree tracking, chord progression looper, FluidSynth audio engine, and cross-app track sharing.
+  - iOS / iPadOS (App Store): https://apps.apple.com/us/app/guitar-solo-backing-tracks/id6801060836
+  - Android (Google Play): https://play.google.com/store/apps/details?id=guitar.solo
+- [Guitarly](https://guitarists-collaboration.github.io/guitarly/): Android backing track companion with AI song assistant, community jazz/blues classics, and cross-app track sharing.
+  - Android (Google Play): https://play.google.com/store/apps/details?id=g9.guitarly
+- [Guitar Soloist](https://guitarists-collaboration.github.io/guitarsoloist/): Android lead guitar tuition and modal improvisation trainer with synchronized backing engine and CAGED mapping.
+  - Android (Google Play): https://play.google.com/store/apps/details?id=g9.smt.guitarSoloist
+
+## Free Web Tools & Resources
+
+- [Interactive Chord Identifier](https://guitarists-collaboration.github.io/chord-identifier.html): Client-side 24-fret fretboard to identify chords, inversions, intervals, and alternate tunings with audio preview.
+- [Recommended Apps Overview](https://guitarists-collaboration.github.io/recommended-apps.html): Feature spotlights and side-by-side app comparisons.
+- [YouTube Channel](https://www.youtube.com/@guitarlyApp): Guitar lessons, 7-modes demos, and app tutorials.
+
+## Policies & Contact
+
+- [Privacy Policy](https://guitarists-collaboration.github.io/privacy.html): Zero personal data collection, no accounts, no ads, no tracking; all practice data stays local on device.
+- [Terms of Service](https://guitarists-collaboration.github.io/terms.html)
+- Support Email: guitarly.app@gmail.com
