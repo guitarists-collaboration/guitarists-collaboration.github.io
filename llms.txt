@@ -20,7 +20,7 @@
 
 ## Free Web Tools & Resources
 
-- [Free Backing Tracks Library](https://guitarists-collaboration.github.io/tracks.html): 39 free one-tap backing tracks (Sample Tracks, Blues Standards, and Jazz Standards) that open directly in Guitar Studio or Guitar Solo on iOS and Android.
+- [Free Backing Tracks Library](https://guitarists-collaboration.github.io/tracks.html): Free one-tap backing tracks (Sample Tracks, Blues Standards, and Jazz Standards) that open directly in Guitar Studio or Guitar Solo on iOS and Android.
 - [Interactive Chord Identifier](https://guitarists-collaboration.github.io/chord-identifier.html): Client-side 24-fret fretboard to identify chords, inversions, intervals, and alternate tunings with audio preview.
 - [Recommended Apps Overview](https://guitarists-collaboration.github.io/recommended-apps.html): Feature spotlights and side-by-side app comparisons.
 - [YouTube Channel](https://www.youtube.com/@guitarlyApp): Guitar lessons, 7-modes demos, and app tutorials.
