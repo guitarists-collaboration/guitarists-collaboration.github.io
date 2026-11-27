@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Backing Tracks Library | Guitarists Collaboration</title>
+    <meta name="description" content="Browse 39 free one-tap guitar backing tracks across Sample Tracks, Blues Standards, and Jazz Standards. Tap any track on iOS or Android to load it straight into Guitar Studio or Guitar Solo.">
+    <link rel="canonical" href="https://guitarists-collaboration.github.io/tracks.html">
+    <link rel="icon" type="image/png" href="guitarpractice/images/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            accent-color: #00f5d4;
+            --bg: #080c10;
+            --surface: #121821;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-teal: rgba(0, 245, 212, 0.3);
+            --teal: #00f5d4;
+            --laser-blue: #33b5ff;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --radius-md: 14px;
+            --radius-lg: 18px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(ellipse 75% 40% at 50% -10%, rgba(0, 245, 212, 0.11), transparent 65%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 { font-family: 'Outfit', sans-serif; letter-spacing: -0.02em; line-height: 1.2; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+        ::selection { background: rgba(0, 245, 212, 0.28); color: #ffffff; }
+        .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+        .navbar {
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+            background: rgba(8, 12, 16, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .logo { font-family: 'Outfit', sans-serif; font-size: 1.18rem; font-weight: 800; text-decoration: none; color: var(--text-primary); }
+        .logo span { color: var(--teal); font-weight: 500; }
+        .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--teal); }
+        .nav-pill {
+            background: rgba(0, 245, 212, 0.12);
+            border: 1px solid var(--border-teal);
+            color: var(--teal) !important;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 600 !important;
+        }
+
+        .hero { padding: 48px 0 28px; }
+        .hero h1 { font-size: clamp(1.9rem, 4vw, 2.85rem); font-weight: 800; margin-bottom: 12px; }
+        .hero h1 .accent {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--laser-blue) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p { color: var(--text-secondary); font-size: 1.02rem; max-width: 680px; margin-bottom: 22px; }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+        .jump-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .jump-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 13px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-primary); text-decoration: none; font-size: 0.84rem; font-weight: 600;
+        }
+        .jump-pill:hover { border-color: var(--teal); color: var(--teal); }
+        .jump-pill .count { color: var(--teal); font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+
+        .search-input {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            padding: 9px 14px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-family: inherit;
+            min-width: 240px;
+        }
+        .search-input::placeholder { color: var(--text-muted); }
+
+        section { padding: 40px 0; border-top: 1px solid var(--border); }
+        .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+        .section-head h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); font-weight: 800; }
+        .section-count { font-size: 0.82rem; color: var(--teal); }
+
+        .tracks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .track-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .track-card:hover { border-color: var(--border-teal); transform: translateY(-2px); }
+        .track-meta { display: flex; justify-content: space-between; font-size: 0.73rem; color: var(--teal); margin-bottom: 6px; }
+        .track-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+        .track-chords {
+            font-size: 0.78rem; color: var(--text-primary);
+            background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border);
+            border-radius: 8px; padding: 7px 10px; margin-bottom: 14px;
+            overflow-x: auto; white-space: nowrap;
+        }
+        .store-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+        .mini-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-primary);
+            padding: 7px 11px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .mini-btn:hover { border-color: var(--teal); background: rgba(0, 245, 212, 0.1); }
+
+        .submit-bar {
+            background: rgba(0, 245, 212, 0.06);
+            border: 1px solid var(--border-teal);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .submit-bar p { color: var(--text-secondary); font-size: 0.94rem; max-width: 660px; }
+        .submit-bar strong { color: var(--text-primary); }
+        .btn-secondary {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+            background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--text-primary); text-decoration: none;
+        }
+        .btn-secondary:hover { border-color: var(--teal); }
+
+        .empty-state { display: none; text-align: center; padding: 36px 0; color: var(--text-secondary); }
+
+        footer { border-top: 1px solid var(--border); padding: 32px 0 44px; color: var(--text-muted); font-size: 0.85rem; }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 18px; list-style: none; }
+        .footer-links a { color: var(--text-secondary); text-decoration: none; }
+        .footer-links a:hover { color: var(--teal); }
+
+        @media (max-width: 900px) { .tracks-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 620px) {
+            .tracks-grid { grid-template-columns: 1fr; }
+            .nav-links li:not(:last-child) { display: none; }
+            .search-input { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" aria-label="Primary">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">Guitarists<span>Collaboration</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="guitarpractice/">Guitar Practice</a></li>
+                <li><a href="guitarstudio/">Guitar Studio</a></li>
+                <li><a href="guitarsolo/">Guitar Solo</a></li>
+                <li><a href="chord-identifier.html" class="nav-pill">🎸 Chord Finder</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Free <span class="accent">Backing Tracks</span> Library</h1>
+            <p>
+                39 ready-to-jam tracks — tap any track on your iPhone, iPad, or Android device to load it straight into <strong>Guitar Studio</strong> or <strong>Guitar Solo</strong> via one-tap app sharing.
+            </p>
+            <div class="toolbar">
+                <div class="jump-pills">
+                    <a href="#sample-tracks" class="jump-pill">Sample Tracks <span class="count">7</span></a>
+                    <a href="#blues-standards" class="jump-pill">Blues Standards <span class="count">18</span></a>
+                    <a href="#jazz-standards" class="jump-pill">Jazz Standards <span class="count">14</span></a>
+                </div>
+                <input type="search" id="track-search" class="search-input" placeholder="Filter by title, key, or chord..." aria-label="Filter backing tracks">
+            </div>
+        </header>
+
+        <div id="empty-state" class="empty-state">No tracks match your filter. Try a key like <strong>G</strong>, a chord like <strong>Bm7</strong>, or a style like <strong>Blues</strong>.</div>
+
+        <!-- 1. Sample Tracks -->
+        <section id="sample-tracks" class="track-section">
+            <div class="section-head">
+                <h2>Sample Tracks</h2>
+                <span class="section-count mono">7 tracks</span>
+            </div>
+            <div class="tracks-grid">
+                <article class="track-card" data-search="i_iv_vi_v in g g gmaj7 | cmaj9 | em9 | d11">
+                    <div class="track-meta mono"><span>Key of G</span><span>120 BPM</span></div>
+                    <h3>I_IV_vi_V in G</h3>
+                    <div class="track-chords mono">Gmaj7 | Cmaj9 | Em9 | D11</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNpdjMEKwjAQRH-lzDmHbrGR7tUWCSJIhVxEgo2XKImg0Evpv7tBEO1pmPdmd0ICwzhj3RicLUIqtlC4C8zpDZjKUuF5ANfSLVhLve7AlVYYjuJJUjhVIvwLfJrg83283NbyYwCvFEYhewG97jCrz2Iji2a5aPr6O-jiQof0q1uiP90-IlH25_kNsQA1xQ" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNpdjMEKwjAQRH-lzDmHbrGR7tUWCSJIhVxEgo2XKImg0Evpv7tBEO1pmPdmd0ICwzhj3RicLUIqtlC4C8zpDZjKUuF5ANfSLVhLve7AlVYYjuJJUjhVIvwLfJrg83283NbyYwCvFEYhewG97jCrz2Iji2a5aPr6O-jiQof0q1uiP90-IlH25_kNsQA1xQ" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="i7-v9 c am7 | e9">
+                    <div class="track-meta mono"><span>Key of C</span><span>112 BPM</span></div>
+                    <h3>i7-V9</h3>
+                    <div class="track-chords mono">Am7 | E9</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNpdjDELwjAUhP9KuTkFq9SYtwl1sCKUCl3EoY0OGZpAG1xK_rtXdHL6uPvevQUeAqfzzkAhQopiq2DPkAM5NCzI5wWyYbxBDEG7K8luteztDLkvsPx0HDX_DJwrzGvOrs6HKWtePvYxeGep3xSsdbuvkdR3eDJ_uypMrve_6yqMpi2RHukD7hUtAg" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNpdjDELwjAUhP9KuTkFq9SYtwl1sCKUCl3EoY0OGZpAG1xK_rtXdHL6uPvevQUeAqfzzkAhQopiq2DPkAM5NCzI5wWyYbxBDEG7K8luteztDLkvsPx0HDX_DJwrzGvOrs6HKWtePvYxeGep3xSsdbuvkdR3eDJ_uypMrve_6yqMpi2RHukD7hUtAg" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="i_biii_iv_bvi_bvii a a5 | c5 | d5 | f5 | g5">
+                    <div class="track-meta mono"><span>Key of A</span><span>120 BPM</span></div>
+                    <h3>I_bIII_IV_bVI_bVII</h3>
+                    <div class="track-chords mono">A5 | C5 | D5 | F5 | G5</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqdjb0KwkAQhF8lTH2Fnl6U7URRFhGCQhqR4F1Eg3CBJNiEvLt78ac2FsswO_MxLTwInFlmzjjNbMrhGAp3CRaijkF6rlAlosHqj9f9w8p_opBvQeNY7AFkRFKxeiQ10EyoW9-9gqTiatCxhQsDRhYsaKpQBxvtCl9WUXLxzbkpfeEkfkiQmH2MTr2g5T_Q6nfIfKH1G9JDljaDoFP3BDTuZhs" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqdjb0KwkAQhF8lTH2Fnl6U7URRFhGCQhqR4F1Eg3CBJNiEvLt78ac2FsswO_MxLTwInFlmzjjNbMrhGAp3CRaijkF6rlAlosHqj9f9w8p_opBvQeNY7AFkRFKxeiQ10EyoW9-9gqTiatCxhQsDRhYsaKpQBxvtCl9WUXLxzbkpfeEkfkiQmH2MTr2g5T_Q6nfIfKH1G9JDljaDoFP3BDTuZhs" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="vi_v_iv_ii g em9 | d11 | c11 | am7">
+                    <div class="track-meta mono"><span>Key of G</span><span>110 BPM</span></div>
+                    <h3>vi_V_IV_ii</h3>
+                    <div class="track-chords mono">Em9 | D11 | C11 | Am7</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqFjDELwjAQhf_Lm2_wArYmm1iRVgSJkEUkkLoESR0sXUr-u1cDXZ2O933v3YwBBlP0zrfOxwjCS8BJ7gjDvCH0LcxOE8JVgCI8z5Il3mDEBrfQpfaBuc_oZX1MWvbhV5skX-Kg7RaZim6Yi1ZFN-_EbKvVH_74faqLZ7X-r23VIT_yF8KwMwY" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqFjDELwjAQhf_Lm2_wArYmm1iRVgSJkEUkkLoESR0sXUr-u1cDXZ2O933v3YwBBlP0zrfOxwjCS8BJ7gjDvCH0LcxOE8JVgCI8z5Il3mDEBrfQpfaBuc_oZX1MWvbhV5skX-Kg7RaZim6Yi1ZFN-_EbKvVH_74faqLZ7X-r23VIT_yF8KwMwY" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="guitarly #3 c cmaj7 | g9 | am7 | fmaj7 | g7 | c | g | am ...">
+                    <div class="track-meta mono"><span>Key of C</span><span>110 BPM</span></div>
+                    <h3>Guitarly #3</h3>
+                    <div class="track-chords mono">Cmaj7 | G9 | Am7 | Fmaj7 | G7 | C | G | Am ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqtU01rg0AQ_Stlet1Ds7pr3FvIh9hSEAOlUHJITKCGmoIxhSL-9844ZjUmbXPIadb5eDPvzVjCDgwEh7RY5h_fd_cOCCjADAYPAvIIH2iTF7L4WKHDEbB-AjNEQ25JbnxQOhgPk9_Z7MG8lZAg-HP4iqCrOifFpCI_bDAbE0rbYs0QNVJVCS4cZ8utx6WugC-CQkesRnDMCPx-2I-VjY6yXnW682L9aOOzy_h6ajP-G93H4JxU4NFRDTt80CCjUPvNsZJ6TD4z7DG_qkcSgpEubwJNEkpWOmJLi_EUWfzWqrsSmsptleyzjNW4FfEsqIOOhn0Ju_rPbPCUYw1ynYz1sUnBVIdMVTIBMuh1dMtDnUwTqc62g7OYbln8EbsBB5rdVzx7sxa_-V1k-7_wThpO6mZXPrl05d0d_X7li-oHmDAApw" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqtU01rg0AQ_Stlet1Ds7pr3FvIh9hSEAOlUHJITKCGmoIxhSL-9844ZjUmbXPIadb5eDPvzVjCDgwEh7RY5h_fd_cOCCjADAYPAvIIH2iTF7L4WKHDEbB-AjNEQ25JbnxQOhgPk9_Z7MG8lZAg-HP4iqCrOifFpCI_bDAbE0rbYs0QNVJVCS4cZ8utx6WugC-CQkesRnDMCPx-2I-VjY6yXnW682L9aOOzy_h6ajP-G93H4JxU4NFRDTt80CCjUPvNsZJ6TD4z7DG_qkcSgpEubwJNEkpWOmJLi_EUWfzWqrsSmsptleyzjNW4FfEsqIOOhn0Ju_rPbPCUYw1ynYz1sUnBVIdMVTIBMuh1dMtDnUwTqc62g7OYbln8EbsBB5rdVzx7sxa_-V1k-7_wThpO6mZXPrl05d0d_X7li-oHmDAApw" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="i_v_ii_iv in g g gmaj7 | d9 | am7 | cmaj9 | g | d | am | c">
+                    <div class="track-meta mono"><span>Key of G</span><span>112 BPM</span></div>
+                    <h3>I_V_ii_IV in G</h3>
+                    <div class="track-chords mono">Gmaj7 | D9 | Am7 | Cmaj9 | G | D | Am | C</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqVUcFqg0AU_BWZ8x6irUl3bzYJQUKomCCFEiSaQLfBFYztRfz3zmapmJzS07w3772ZHe1goBDnWa51HmeeNt4KAmeSFlso3w8EmoTFRKCMA6hnaQkWlsig5BXZT0OBgpuE4xrqhd0WiudF5pY_uUO4QH10KK1Hdfia0aegqsAPmQ2JdLpEL9zGQt6MF3Ul03CYRtXdtTazNIyG-Zz68l5_LLCJ392Yz9MNVNt8n5iOL-yuoZ9cIsKRGfxg4sKw6P8kVoP-xXYeHerGS06mPbS10SUG45tcj1-N8kTVg2fajM3m_zLjb-eXwOsy2uXb3VuCft__At2CkDU" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqVUcFqg0AU_BWZ8x6irUl3bzYJQUKomCCFEiSaQLfBFYztRfz3zmapmJzS07w3772ZHe1goBDnWa51HmeeNt4KAmeSFlso3w8EmoTFRKCMA6hnaQkWlsig5BXZT0OBgpuE4xrqhd0WiudF5pY_uUO4QH10KK1Hdfia0aegqsAPmQ2JdLpEL9zGQt6MF3Ul03CYRtXdtTazNIyG-Zz68l5_LLCJ392Yz9MNVNt8n5iOL-yuoZ9cIsKRGfxg4sKw6P8kVoP-xXYeHerGS06mPbS10SUG45tcj1-N8kTVg2fajM3m_zLjb-eXwOsy2uXb3VuCft__At2CkDU" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="i_biii_bvii_iv in c c cm7 | eb | bbmaj7 | f">
+                    <div class="track-meta mono"><span>Key of C</span><span>110 BPM</span></div>
+                    <h3>i_bIII_bVII_IV in C</h3>
+                    <div class="track-chords mono">Cm7 | Eb | Bbmaj7 | F</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqVjUELgkAQhf_K8s57yEqtuaUYbBGEwV4ixN06rOAKuXQR_3sjgWe7zGPmvW_eAA-Cq4xSqjKah9LCeZFDIoCiaCVhFSiWeJ5BOwlzA-1Z-LhJWDWn1lOqB90HWH6XtynjBrSV6KddXJzv3uL68qEOnXeW7Q8bfE7L5IRR_sDCLOTqpowPM5aZtm7SxShXFjN7_K_xMX4B2Z9T7g" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqVjUELgkAQhf_K8s57yEqtuaUYbBGEwV4ixN06rOAKuXQR_3sjgWe7zGPmvW_eAA-Cq4xSqjKah9LCeZFDIoCiaCVhFSiWeJ5BOwlzA-1Z-LhJWDWn1lOqB90HWH6XtynjBrSV6KddXJzv3uL68qEOnXeW7Q8bfE7L5IRR_sDCLOTqpowPM5aZtm7SxShXFjN7_K_xMX4B2Z9T7g" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 2. Blues Standards -->
+        <section id="blues-standards" class="track-section">
+            <div class="section-head">
+                <h2>Blues Standards</h2>
+                <span class="section-count mono">18 tracks</span>
+            </div>
+            <div class="tracks-grid">
+                <article class="track-card" data-search="easy 12 bar blues in g g g7 | c7 | g7 | c7 | g7 | d7 | c7 | g7 ...">
+                    <div class="track-meta mono"><span>Key of G</span><span>120 BPM</span></div>
+                    <h3>Easy 12 Bar Blues in G</h3>
+                    <div class="track-chords mono">G7 | C7 | G7 | C7 | G7 | D7 | C7 | G7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqrVspTslJyTSyuVDA0UnBKLFJwyilNLVbIzFNwV9JRygZKguiiACUrYx2l5DAlK1NTHaUkINfQQkcpxVvJCkglBStZGQApoKyhAZCRnAFRXaxkFV2tlAwywxxoSJKSlYmOUhmQ65Kfax5kFqxUqwORdsYibYqQhum2wK_bgizdLvjtJtJpJqQZHlsLAGfhXP4" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqrVspTslJyTSyuVDA0UnBKLFJwyilNLVbIzFNwV9JRygZKguiiACUrYx2l5DAlK1NTHaUkINfQQkcpxVvJCkglBStZGQApoKyhAZCRnAFRXaxkFV2tlAwywxxoSJKSlYmOUhmQ65Kfax5kFqxUqwORdsYibYqQhum2wK_bgizdLvjtJtJpJqQZHlsLAGfhXP4" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="12 bar blues in c c c7 | f7 | c7 | f7 | c7 | g7 | f7 | c7 ...">
+                    <div class="track-meta mono"><span>Key of C</span><span>100 BPM</span></div>
+                    <h3>12 Bar Blues in C</h3>
+                    <div class="track-chords mono">C7 | F7 | C7 | F7 | C7 | G7 | F7 | C7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNq9kMsKwjAQRX8l3HUWbbE2zrL1gYhQFNyIi77AiiaQVDel_-4UUXeCFVwdhpkzN5kWGgQ_EHFmRXy-Vk7UWiSQaEC-50kUSxDDpqBQImf4SqJcgRj5lkvGDjTpZ4-ggOFA-xYFb04iXpWDRhKuL8W61saKtNJN1hhdF9y-cWNqLtFmPEMnH978Gy9MXt4zTw3MU3_KWwz83693eXvZadg7P3h93qG7A682ojc" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNq9kMsKwjAQRX8l3HUWbbE2zrL1gYhQFNyIi77AiiaQVDel_-4UUXeCFVwdhpkzN5kWGgQ_EHFmRXy-Vk7UWiSQaEC-50kUSxDDpqBQImf4SqJcgRj5lkvGDjTpZ4-ggOFA-xYFb04iXpWDRhKuL8W61saKtNJN1hhdF9y-cWNqLtFmPEMnH978Gy9MXt4zTw3MU3_KWwz83693eXvZadg7P3h93qG7A682ojc" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="12 bar blues in g g g7 | c7 | g7 | c7 | g7 | d7 | c7 | g7 ...">
+                    <div class="track-meta mono"><span>Key of G</span><span>118 BPM</span></div>
+                    <h3>12 Bar Blues in G</h3>
+                    <div class="track-chords mono">G7 | C7 | G7 | C7 | G7 | D7 | C7 | G7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNq9UE0LgkAU_CvLnPfgiqa8oxoREUhBl-igm5B9rKDWRfzvvS0KvEQUdZo3b5iZ3dfBgKBcEWW1iI7nohGlERNIHHhvsQUpFUroKciXqFOQx2wFChyJnKlVtzMQQ74E2S2ryuFB70AuQwNad9A2MuDM_JbRWCrm2b6qRVqYNmsrU2qWLywk1SlYjMbo5d0XD33xS58fP32PvvDDvvBPfcnwf8m7fd_exfv1Ozf9FRKSpZg" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNq9UE0LgkAU_CvLnPfgiqa8oxoREUhBl-igm5B9rKDWRfzvvS0KvEQUdZo3b5iZ3dfBgKBcEWW1iI7nohGlERNIHHhvsQUpFUroKciXqFOQx2wFChyJnKlVtzMQQ74E2S2ryuFB70AuQwNad9A2MuDM_JbRWCrm2b6qRVqYNmsrU2qWLywk1SlYjMbo5d0XD33xS58fP32PvvDDvvBPfcnwf8m7fd_exfv1Ozf9FRKSpZg" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="further on up the road c g7 | g7 | c7 | g7 | d7 | c7 | g7">
+                    <div class="track-meta mono"><span>Key of C</span><span>120 BPM</span></div>
+                    <h3>Further on up the road</h3>
+                    <div class="track-chords mono">G7 | G7 | C7 | G7 | D7 | C7 | G7</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqljrEKwjAYhF8l3JyhFW0la2pFRCgKLuLQpoV2MJHYupS-u0fRB4idLncfl_tHWCjkg-_bxgtnxfAUfArvyhoS5gC12kr4gkp7hYqjSKKij5nXR2pCf6FSftxDkZp2Ts0L6jbCcGif8tNqhgyhxamzzouisX3ZO9sZ4jdB5h7pOdlhkst6OqS30Yv3sm9vHbin_-wF33mfPrjtiG0" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqljrEKwjAYhF8l3JyhFW0la2pFRCgKLuLQpoV2MJHYupS-u0fRB4idLncfl_tHWCjkg-_bxgtnxfAUfArvyhoS5gC12kr4gkp7hYqjSKKij5nXR2pCf6FSftxDkZp2Ts0L6jbCcGif8tNqhgyhxamzzouisX3ZO9sZ4jdB5h7pOdlhkst6OqS30Yv3sm9vHbin_-wF33mfPrjtiG0" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="eight bar blues a a7 | e7 | d7 | a7 | e7 | a7 | e7">
+                    <div class="track-meta mono"><span>Key of A</span><span>110 BPM</span></div>
+                    <h3>Eight Bar Blues</h3>
+                    <div class="track-chords mono">A7 | E7 | D7 | A7 | E7 | A7 | E7</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNq9jjsLwkAQhP_KMfUVOTEPtktMKhGCgo1YJDGY-LiD5LQJ-e_uoaQUBbEaZme_nR2gQcjaY2NFUnQiudzqHhJnnsasFqSUJ9HlIF-i2oICtiVbFUkcliCWcsOWhVPluW1QyMsNaMbSg3YDKncx5JMlaC7ROytWrTadyGttC2t0W3F85yA113AdZBjlk8u-4fzFxKUvLvqIiyfu33_-rq84ve3bjw-Lt4aZ" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNq9jjsLwkAQhP_KMfUVOTEPtktMKhGCgo1YJDGY-LiD5LQJ-e_uoaQUBbEaZme_nR2gQcjaY2NFUnQiudzqHhJnnsasFqSUJ9HlIF-i2oICtiVbFUkcliCWcsOWhVPluW1QyMsNaMbSg3YDKncx5JMlaC7ROytWrTadyGttC2t0W3F85yA113AdZBjlk8u-4fzFxKUvLvqIiyfu33_-rq84ve3bjw-Lt4aZ" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="help the poor gm dm7 | em9 | aalt | dm7 | g13 | bb13 | dm7 | aalt ...">
+                    <div class="track-meta mono"><span>Key of Gm</span><span>116 BPM</span></div>
+                    <h3>Help the Poor</h3>
+                    <div class="track-chords mono">Dm7 | Em9 | AAlt | Dm7 | G13 | Bb13 | Dm7 | AAlt ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNq1UMGKwjAU_JUw5xxMa1vNrYuiIkKpsCwsHtoa2GLbSBq9lP77PrfbsD0tHjwlb-a9efOmQwOJraquzH4plmhtwHEhbFPTx0IKEXIUO0iPwySPmsp3yDDgOO8hFxz5ETKih1DhzYhuIT87FKSyqiOSyWl6ztE-AHYoG21YohqbWd2UBfF3IgiO0iBGz4fJdb0cJueOX6aBo-O4so5vFaQ1NzWsiFlWWWXU-VhklfqVp_aoDdLQCThniyeNHXYfwyBdWppxsSGN7ieJsB87N8KfnLDStfD_WHjL_2lwHp8Nb5rOCzM59d9h9ZwH" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNq1UMGKwjAU_JUw5xxMa1vNrYuiIkKpsCwsHtoa2GLbSBq9lP77PrfbsD0tHjwlb-a9efOmQwOJraquzH4plmhtwHEhbFPTx0IKEXIUO0iPwySPmsp3yDDgOO8hFxz5ETKih1DhzYhuIT87FKSyqiOSyWl6ztE-AHYoG21YohqbWd2UBfF3IgiO0iBGz4fJdb0cJueOX6aBo-O4so5vFaQ1NzWsiFlWWWXU-VhklfqVp_aoDdLQCThniyeNHXYfwyBdWppxsSGN7ieJsB87N8KfnLDStfD_WHjL_2lwHp8Nb5rOCzM59d9h9ZwH" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="how long blues eb e | e7 | a | am | e | b7 | e | b7 ...">
+                    <div class="track-meta mono"><span>Key of Eb</span><span>88 BPM</span></div>
+                    <h3>How Long Blues</h3>
+                    <div class="track-chords mono">E | E7 | A | Am | E | B7 | E | B7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqdT8EKgkAU_JVlzntQKZW9KQlFCVLQJTroJmblLqjVQfz3nhEkdNk8vTczzAzTQUFgqZ9so1XBwts9b8BxJTLK6GkhfJ9DriAsjjqBmBHaQ7gEM4I2qac10QPeEbbpkm5bRMgzhEOngTh0kEMoZWbvkGZALC6VrlmSqzZttSolyQ8S4vSydSP0_OPyzGwLXXljX2DeNg--rsrQVqqxbdq08J9pv23OtDZnWpvptmP_AiodpAw" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqdT8EKgkAU_JVlzntQKZW9KQlFCVLQJTroJmblLqjVQfz3nhEkdNk8vTczzAzTQUFgqZ9so1XBwts9b8BxJTLK6GkhfJ9DriAsjjqBmBHaQ7gEM4I2qac10QPeEbbpkm5bRMgzhEOngTh0kEMoZWbvkGZALC6VrlmSqzZttSolyQ8S4vSydSP0_OPyzGwLXXljX2DeNg--rsrQVqqxbdq08J9pv23OtDZnWpvptmP_AiodpAw" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="twelve bar minor blues - bm bbm bm7 | em7 | bm7 | em7 | bm7 | gmaj7 | f#m7 | bm7 ...">
+                    <div class="track-meta mono"><span>Key of Bbm</span><span>82 BPM</span></div>
+                    <h3>Twelve Bar Minor Blues - Bm</h3>
+                    <div class="track-chords mono">Bm7 | Em7 | Bm7 | Em7 | Bm7 | Gmaj7 | F#m7 | Bm7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNq9UT0LwjAU_CvhXCNYtbZma8GKilBUXMShjR3UfkBTdSj9775YKeJkFqe8e3f37iWpkUNg90jSe8L8qGTrc16UzE9viWJ95mfguJLCj3VVQbhDDrmAsDnK8HXIPcRkwBETHHGcVhBjgidqWxap4y2Epl-YCqkgDjWknpo5NDUmA4fS-B0fJnkVVUV-lkTfiaC2s5ks0fDWODMy2l5n7BLd1ugZJ7r_Spxn0eXXW5LyMzPofb9PZryu6ZcEPS-tOqtWEHbUdGOjOTZPw8epFQ" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNq9UT0LwjAU_CvhXCNYtbZma8GKilBUXMShjR3UfkBTdSj9775YKeJkFqe8e3f37iWpkUNg90jSe8L8qGTrc16UzE9viWJ95mfguJLCj3VVQbhDDrmAsDnK8HXIPcRkwBETHHGcVhBjgidqWxap4y2Epl-YCqkgDjWknpo5NDUmA4fS-B0fJnkVVUV-lkTfiaC2s5ks0fDWODMy2l5n7BLd1ugZJ7r_Spxn0eXXW5LyMzPofb9PZryu6ZcEPS-tOqtWEHbUdGOjOTZPw8epFQ" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="bebop blues in f f f7 | bb7 | f7 | cm7 | f7 | bb7 | bm7b5 | f7 ...">
+                    <div class="track-meta mono"><span>Key of F</span><span>120 BPM</span></div>
+                    <h3>BeBop Blues in F</h3>
+                    <div class="track-chords mono">F7 | Bb7 | F7 | Cm7 | F7 | Bb7 | Bm7b5 | F7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqlUMsKgkAU_RW561mYNE7NzlGSiiAU2kSbMSHJR_hoI_571wwf2ItaHc495557uCXEwEH4IrkoIiz8TAliZQEEzjiu0VsCpwTS7R0kwozAcQ18qiJ1gU90xB2iigPvBFxDyIDvS_DqDIYhEu0ErkitJJo7FCrSqEKOZOboq1Z_v21GD1lr5E0QP93WfrotIibpwFHnS-roX9YzugDtRYDVNcx84Hla-L0y1G2NdsRGVfplzb-bGGE-cCBnWT_E_vBt8_m3D9UNaAyY5g" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqlUMsKgkAU_RW561mYNE7NzlGSiiAU2kSbMSHJR_hoI_571wwf2ItaHc495557uCXEwEH4IrkoIiz8TAliZQEEzjiu0VsCpwTS7R0kwozAcQ18qiJ1gU90xB2iigPvBFxDyIDvS_DqDIYhEu0ErkitJJo7FCrSqEKOZOboq1Z_v21GD1lr5E0QP93WfrotIibpwFHnS-roX9YzugDtRYDVNcx84Hla-L0y1G2NdsRGVfplzb-bGGE-cCBnWT_E_vBt8_m3D9UNaAyY5g" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="jazz 12 bar blues in bb f bb7 | eb7 | bb7 | eb7 | bbmaj7 | g7 | cm7 | f7 ...">
+                    <div class="track-meta mono"><span>Key of F</span><span>132 BPM</span></div>
+                    <h3>Jazz 12 Bar Blues in Bb</h3>
+                    <div class="track-chords mono">Bb7 | Eb7 | Bb7 | Eb7 | Bbmaj7 | G7 | Cm7 | F7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqNj08LglAQxL_KY87vkJope7QyNIIo6BIdfCZkpYFmh6Lv3kahJa8_p2X2tzPDXpCDEEbnszBM4UWF8PZVUoo0F56CxI6pz_MIMixTIg5AHYliCrJYLUA2S8XScCXWY17zlZqz7vEMnprvjA4fxhvQPaUELS-IOdxTDscrUFfixHpwyJxZb46rfPChjtsNr_3uD7_7yZ9F2_eKCS9eI0YNLhPQsagSfVY_awWlOQeFNff_fMXUvzLSYF27-b29bV9db4I8gQE" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqNj08LglAQxL_KY87vkJope7QyNIIo6BIdfCZkpYFmh6Lv3kahJa8_p2X2tzPDXpCDEEbnszBM4UWF8PZVUoo0F56CxI6pz_MIMixTIg5AHYliCrJYLUA2S8XScCXWY17zlZqz7vEMnprvjA4fxhvQPaUELS-IOdxTDscrUFfixHpwyJxZb46rfPChjtsNr_3uD7_7yZ9F2_eKCS9eI0YNLhPQsagSfVY_awWlOQeFNff_fMXUvzLSYF27-b29bV9db4I8gQE" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="jazz 12 bar blues in g g g7 | c9 | g7 | dm7 | galt | c9 | c#dim7 | g7 ...">
+                    <div class="track-meta mono"><span>Key of G</span><span>120 BPM</span></div>
+                    <h3>Jazz 12 Bar Blues in G</h3>
+                    <div class="track-chords mono">G7 | C9 | G7 | Dm7 | GAlt | C9 | C#dim7 | G7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqNkE0LgkAQhv_K8nbdQ2pq7s2PiIogDLpEB78gqzXQ6lD035syzKSy0zDzzLDPvhdkEBgH5zNTVOYEOXN2x6RgacaG4NgSvNdoBNHlyGcQOkdIRelzxBMITaV-QX2XeLSGoD4qIJYXRPdjk65DiB7HiVpvL03fmOPKS-xaTWz5ekVbjj355GrJp2lm-vr4dW7vDtVCkUAc8mNSrhIxC903_hRxO3EqGzI0-K76UDFeKs4n1RofWF9EGyK2_P2O9ztPRXuzIKxotRCcsGVhEMpg0_gJDeqhe_XQq6gfFqvrDTQ9nHQ" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqNkE0LgkAQhv_K8nbdQ2pq7s2PiIogDLpEB78gqzXQ6lD035syzKSy0zDzzLDPvhdkEBgH5zNTVOYEOXN2x6RgacaG4NgSvNdoBNHlyGcQOkdIRelzxBMITaV-QX2XeLSGoD4qIJYXRPdjk65DiB7HiVpvL03fmOPKS-xaTWz5ekVbjj355GrJp2lm-vr4dW7vDtVCkUAc8mNSrhIxC903_hRxO3EqGzI0-K76UDFeKs4n1RofWF9EGyK2_P2O9ztPRXuzIKxotRCcsGVhEMpg0_gJDeqhe_XQq6gfFqvrDTQ9nHQ" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="gypsy jazz blues g g13 | c9 | g13 | c9 | g13 | d9 | c9 | g13 ...">
+                    <div class="track-meta mono"><span>Key of G</span><span>172 BPM</span></div>
+                    <h3>Gypsy Jazz Blues</h3>
+                    <div class="track-chords mono">G13 | C9 | G13 | C9 | G13 | D9 | C9 | G13 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNq1kE8LgkAQxb-KvPMe0jX_7LGEqC6h4CU6uJsQpRluBRp-92YTPESXBE_Dezu_eTvzwhUCq-amG2uTta21KB65BsPF2FTvELbvMKg1hOMx1DsITjKF8GcMkmTAcNxCuEYm1G4qdXOiZGo0GerUYxpi_4Iyw21O4yVxDNpoq8zOVf3JT1RW5PT6JD-qSpvHHjrWc8vwC5M_iDCeD8AQFIwLCqYOiv7daPwJ3Kl-duje1HOcIg" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNq1kE8LgkAQxb-KvPMe0jX_7LGEqC6h4CU6uJsQpRluBRp-92YTPESXBE_Dezu_eTvzwhUCq-amG2uTta21KB65BsPF2FTvELbvMKg1hOMx1DsITjKF8GcMkmTAcNxCuEYm1G4qdXOiZGo0GerUYxpi_4Iyw21O4yVxDNpoq8zOVf3JT1RW5PT6JD-qSpvHHjrWc8vwC5M_iDCeD8AQFIwLCqYOiv7daPwJ3Kl-duje1HOcIg" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="12 bar blues in a a a7 | d7 | a7 | d7 | a7 | e7 | d7 | a7 ...">
+                    <div class="track-meta mono"><span>Key of A</span><span>100 BPM</span></div>
+                    <h3>12 bar blues in A</h3>
+                    <div class="track-chords mono">A7 | D7 | A7 | D7 | A7 | E7 | D7 | A7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqrVspTslIyNFJISixSSMopTS1WyMxTcFTSUcoGioPoEiUrQwMDHaVkTyUrIJUUAORb6CileCtZAamkYCAXSIXBVGUoWRkBqWIlq-hqpWSQGeZAQ5KUrEx0lIpBXAXfzLz8IoWA1LySxJL8vMxkoHQZUMIlP9c8yMxVqVYHos-FFH2mjnB9MPssyLTPgk72uWL4LzELt33OVAsXE4rdic8-oDtjawFrSKJ4" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqrVspTslIyNFJISixSSMopTS1WyMxTcFTSUcoGioPoEiUrQwMDHaVkTyUrIJUUAORb6CileCtZAamkYCAXSIXBVGUoWRkBqWIlq-hqpWSQGeZAQ5KUrEx0lIpBXAXfzLz8IoWA1LySxJL8vMxkoHQZUMIlP9c8yMxVqVYHos-FFH2mjnB9MPssyLTPgk72uWL4LzELt33OVAsXE4rdic8-oDtjawFrSKJ4" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="thrill is gone c am7 | am7 | dm7 | am7 | f | ealt | am7 | ealt">
+                    <div class="track-meta mono"><span>Key of C</span><span>82 BPM</span></div>
+                    <h3>Thrill Is Gone</h3>
+                    <div class="track-chords mono">Am7 | Am7 | Dm7 | Am7 | F | EAlt | Am7 | EAlt</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqljksLgkAUhf_KcNaz0PDV7AQtLAKxaBMtbBIybARnaCP-96616UVRru7jnO-e20JBYHVoyqpiiWbTWhXgMBDBiEMmEC6VNYRncexSCDvg2M9JpnEJ0W9JtS1qpIbYtJB0MDz5dGV3tel-ZotS1Q1LC2VyU6tSknwmgdZ-5s3Q8YFg9ARGH0E3HJ44uWHOt7z8eB8Xh5V5AGNGjncgGX09ztzXT50fP_0nc9tdAEyRlYY" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqljksLgkAUhf_KcNaz0PDV7AQtLAKxaBMtbBIybARnaCP-96616UVRru7jnO-e20JBYHVoyqpiiWbTWhXgMBDBiEMmEC6VNYRncexSCDvg2M9JpnEJ0W9JtS1qpIbYtJB0MDz5dGV3tel-ZotS1Q1LC2VyU6tSknwmgdZ-5s3Q8YFg9ARGH0E3HJ44uWHOt7z8eB8Xh5V5AGNGjncgGX09ztzXT50fP_0nc9tdAEyRlYY" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="stormy monday g g9 | c9 | g9 | ab9 | g9 | c9 | g9 | am7 ...">
+                    <div class="track-meta mono"><span>Key of G</span><span>72 BPM</span></div>
+                    <h3>Stormy Monday</h3>
+                    <div class="track-chords mono">G9 | C9 | G9 | Ab9 | G9 | C9 | G9 | Am7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqdkE0LgkAQhv9KvOc9tJKuzs0yokIIgy7RwbUOfaigFoT03xuRPiyp6DQ787wzs--USECYF2kWnzt-mqzDMwT2XBtxLEDKEIjGIGkLZDOQyekCZHUF9Kwur6egXpXPQVVgLLv8iHLQskRUDXN4mmaZwIlTL42dwMJF1HTQQs07vfUarb2u_oh_W2z_szhWDexvExVYkzvvf-P6SZBvQEV23LRLPSlfXUj59NGhjsNd06gf7lRgug8v6tULbxi-HcJoP8TnZs89FA0B5yo3qwGryxU-mZee" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqdkE0LgkAQhv9KvOc9tJKuzs0yokIIgy7RwbUOfaigFoT03xuRPiyp6DQ787wzs--USECYF2kWnzt-mqzDMwT2XBtxLEDKEIjGIGkLZDOQyekCZHUF9Kwur6egXpXPQVVgLLv8iHLQskRUDXN4mmaZwIlTL42dwMJF1HTQQs07vfUarb2u_oh_W2z_szhWDexvExVYkzvvf-P6SZBvQEV23LRLPSlfXUj59NGhjsNd06gf7lRgug8v6tULbxi-HcJoP8TnZs89FA0B5yo3qwGryxU-mZee" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="key to the highway c a7 | e7 | d7 | a7 | e7 | a7 | e7">
+                    <div class="track-meta mono"><span>Key of C</span><span>126 BPM</span></div>
+                    <h3>Key to the Highway</h3>
+                    <div class="track-chords mono">A7 | E7 | D7 | A7 | E7 | A7 | E7</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNq9jk8LgkAUxL_KMuc9uFIq7yYpBBJIQZfooJukQbugSyHid-_1B49REJ2GecNv5g0wIGRVL5wVrq7EsjnW16KHhAMpP5Boc9BMQm9BgSdRslWRxCEDsZQbPrNwqjyOdQ3yWTrQboDm8jjksvLR0d2tWDXGtiKvjCucNY3m-MJBYs_hOkgxyieXfsPNFxOXvLjoIy6euH__-bu94vR2bz_eADXPhPQ" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNq9jk8LgkAUxL_KMuc9uFIq7yYpBBJIQZfooJukQbugSyHid-_1B49REJ2GecNv5g0wIGRVL5wVrq7EsjnW16KHhAMpP5Boc9BMQm9BgSdRslWRxCEDsZQbPrNwqjyOdQ3yWTrQboDm8jjksvLR0d2tWDXGtiKvjCucNY3m-MJBYs_hOkgxyieXfsPNFxOXvLjoIy6euH__-bu94vR2bz_eADXPhPQ" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="sample irish jig d d | g | d | a | d">
+                    <div class="track-meta mono"><span>Key of D</span><span>120 BPM</span></div>
+                    <h3>Sample Irish Jig</h3>
+                    <div class="track-chords mono">D | G | D | A | D</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqdjU0LgkAQhv_K8p734JpZzU0QxCKQgi7RQVep7WONVbqI_70Ro0Mn6TS8z8wzbwcLwj5_PO-VSJ1pLmJtzpC4MY556hTkKwmXgVYcD6DQkyg4qoVEuQFxLBkrNXA-n_k8B-Ax0A3o2EF_3hWgpUQzJLHNr7UTWWXbvK2t0bx-8YLxLojRy9FKplth8rX-64pGK5hgzaPfrmBi16l_A3hlZNE" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqdjU0LgkAQhv_K8p734JpZzU0QxCKQgi7RQVep7WONVbqI_70Ro0Mn6TS8z8wzbwcLwj5_PO-VSJ1pLmJtzpC4MY556hTkKwmXgVYcD6DQkyg4qoVEuQFxLBkrNXA-n_k8B-Ax0A3o2EF_3hWgpUQzJLHNr7UTWWXbvK2t0bx-8YLxLojRy9FKplth8rX-64pGK5hgzaPfrmBi16l_A3hlZNE" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="texas shuffle e e7 | a7 | e7 | b7 | a7 | e7 | b7">
+                    <div class="track-meta mono"><span>Key of E</span><span>120 BPM</span></div>
+                    <h3>Texas Shuffle</h3>
+                    <div class="track-chords mono">E7 | A7 | E7 | B7 | A7 | E7 | B7</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqrVspTslIKSa1ILFYIzihNS8tJVdJRygaKuQLpZE8lKyMLHaWiACCto5QEpAyB3BRvIG0G5AcDaSAVBqSMDIDKlKyAosnFSlbR1UrJIDPMgYYkQRQXg_gKTjmlqUCbkhPB9pQBxVzyc82DTJ2VanUgehyheixgWnwz8_KLFAJS80oSS_LzMpOR9Zm5wvW5ousjbJUTVIsJRIsTsVY5ouoj2YlE6aPEnbG1AEubfwo" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqrVspTslIKSa1ILFYIzihNS8tJVdJRygaKuQLpZE8lKyMLHaWiACCto5QEpAyB3BRvIG0G5AcDaSAVBqSMDIDKlKyAosnFSlbR1UrJIDPMgYYkQRQXg_gKTjmlqUCbkhPB9pQBxVzyc82DTJ2VanUgehyheixgWnwz8_KLFAJS80oSS_LzMpOR9Zm5wvW5ousjbJUTVIsJRIsTsVY5ouoj2YlE6aPEnbG1AEubfwo" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. Jazz Standards -->
+        <section id="jazz-standards" class="track-section">
+            <div class="section-head">
+                <h2>Jazz Standards</h2>
+                <span class="section-count mono">14 tracks</span>
+            </div>
+            <div class="tracks-grid">
+                <article class="track-card" data-search="descending ii-v-i cm cmaj7 | cm7 | f7 | bbmaj7 | bbm7 | eb7 | abmaj7 | abm7 ...">
+                    <div class="track-meta mono"><span>Key of Cm</span><span>140 BPM</span></div>
+                    <h3>Descending ii-V-I</h3>
+                    <div class="track-chords mono">Cmaj7 | Cm7 | F7 | Bbmaj7 | Bbm7 | Eb7 | Abmaj7 | Abm7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqFjUELglAQhP9KzPkJWaaxt8oCiyAUvESHnkq8wtfB6CL-96awokN6mt2Z2f1qWAjCosoKmxt7GhjjpE4EhQv9RcnhBnG9oUIWQTxKCgm46h1VId9AxiOuCWs-NWp31lz3eVZB9jWy17vjOeBHDZkq3OlsacR-gka9G23utbmxzNeffPUbh9cyiCff87nuJbDSjVjqbsasnzHrY4T_GIfmAQUdZWc" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqFjUELglAQhP9KzPkJWaaxt8oCiyAUvESHnkq8wtfB6CL-96awokN6mt2Z2f1qWAjCosoKmxt7GhjjpE4EhQv9RcnhBnG9oUIWQTxKCgm46h1VId9AxiOuCWs-NWp31lz3eVZB9jWy17vjOeBHDZkq3OlsacR-gka9G23utbmxzNeffPUbh9cyiCff87nuJbDSjVjqbsasnzHrY4T_GIfmAQUdZWc" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="take the a train c c6/9 | dalt | dm7 | g7 | cmaj7 | dm7 | g7 | c6/9 ...">
+                    <div class="track-meta mono"><span>Key of C</span><span>180 BPM</span></div>
+                    <h3>Take the A Train</h3>
+                    <div class="track-chords mono">C6/9 | DAlt | Dm7 | G7 | Cmaj7 | Dm7 | G7 | C6/9 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNrdUk2LwkAM_SvlnQfWdu20k1vpaFFZWKp4EQ-tFtS1FWz1Iv73zVKxH4ogntxTSN7LS15mTshAmEQ_iVGsEsMzJvtonUGgAJluR2AxAHU5TEGS0_gb5AgsR6BPi9Mx0yTHwSVnmmn9ta3Kthw0O2HBM3z5oVg3BrkCRy58RRupQomzKAna2xYNAucqN806JXVKRvcisc6cUA6veNCE9S5VoX1F_TTatPq5EMrerb71WJ_hPAEV-0Nyf9IbeA3uebUrfV898lrt2a8mubVJtvcEQzev1fKiU9W-RB0OVMNHaz0dq__zZi__z_n5FzxS_lI" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNrdUk2LwkAM_SvlnQfWdu20k1vpaFFZWKp4EQ-tFtS1FWz1Iv73zVKxH4ogntxTSN7LS15mTshAmEQ_iVGsEsMzJvtonUGgAJluR2AxAHU5TEGS0_gb5AgsR6BPi9Mx0yTHwSVnmmn9ta3Kthw0O2HBM3z5oVg3BrkCRy58RRupQomzKAna2xYNAucqN806JXVKRvcisc6cUA6veNCE9S5VoX1F_TTatPq5EMrerb71WJ_hPAEV-0Nyf9IbeA3uebUrfV898lrt2a8mubVJtvcEQzev1fKiU9W-RB0OVMNHaz0dq__zZi__z_n5FzxS_lI" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="perdido cm cm7 | f7 | cm7 | f7 | bb6 | dm7 | g7 | cm7 ...">
+                    <div class="track-meta mono"><span>Key of Cm</span><span>152 BPM</span></div>
+                    <h3>Perdido</h3>
+                    <div class="track-chords mono">Cm7 | F7 | Cm7 | F7 | Bb6 | Dm7 | G7 | Cm7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNrtkj8LwjAQxb_LmzMYa1PNpq0WFUEquIiDsQX_C7W6iN_dw9TaYqmDFkScLsfv3b3cJWfsIDEMQn_p78Gwpsze0iGC5GaVYd6FrFEYQ1oVBjWkyOD3IQ2iakQyQbEb5yTjnHQh5VS10OEAOTljfuttUXMFSeIT5YPlzvJEDxemeSeLnf224ZkJfa-6pYTGtbh6thKeGCXcedHdLfFuH5qsmj9ZWxWW5w5upgZvbqJEcAggo_AYaCkRT3zXDv6vW9LrOtzIbJh8uJHmDY2N1DUetKlizHOxe29ez29uvzC3C83dYvNOyjy7gSeb_w__xR8-vVwBD-2_Dg" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNrtkj8LwjAQxb_LmzMYa1PNpq0WFUEquIiDsQX_C7W6iN_dw9TaYqmDFkScLsfv3b3cJWfsIDEMQn_p78Gwpsze0iGC5GaVYd6FrFEYQ1oVBjWkyOD3IQ2iakQyQbEb5yTjnHQh5VS10OEAOTljfuttUXMFSeIT5YPlzvJEDxemeSeLnf224ZkJfa-6pYTGtbh6thKeGCXcedHdLfFuH5qsmj9ZWxWW5w5upgZvbqJEcAggo_AYaCkRT3zXDv6vW9LrOtzIbJh8uJHmDY2N1DUetKlizHOxe29ez29uvzC3C83dYvNOyjy7gSeb_w__xR8-vVwBD-2_Dg" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="all of me c c6/9 | e9 | a7 | dm11 | e9 | am6 | d9 | dm7 ...">
+                    <div class="track-meta mono"><span>Key of C</span><span>180 BPM</span></div>
+                    <h3>All Of Me</h3>
+                    <div class="track-chords mono">C6/9 | E9 | A7 | Dm11 | E9 | Am6 | D9 | Dm7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqNT80KgkAYfBWZ80Kt6ap7k4yokMKgS3RIMzJcA7Uu4rv3mbJgh-g0zN_Otw0KSPh5bmyvRpiCoYbk7pQhWUGagqHcQVpED5AOyTFRl-GyIbWje4p3SOmZSUgxbpJQ9q0byQQV5LFBQlNzMfFoJf688iIhPN-FFwm0rA8sxnbwUF5ka9d3vl0nEmttB4pzHahSyLp8psNOVnD-_44S4yuzQoyGfrYDNZxp6bYT2b72l2Nb_-LUvgE5o2HM" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqNT80KgkAYfBWZ80Kt6ap7k4yokMKgS3RIMzJcA7Uu4rv3mbJgh-g0zN_Otw0KSPh5bmyvRpiCoYbk7pQhWUGagqHcQVpED5AOyTFRl-GyIbWje4p3SOmZSUgxbpJQ9q0byQQV5LFBQlNzMfFoJf688iIhPN-FFwm0rA8sxnbwUF5ka9d3vl0nEmttB4pzHahSyLp8psNOVnD-_44S4yuzQoyGfrYDNZxp6bYT2b72l2Nb_-LUvgE5o2HM" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="autumn leaves gm cm7 | f7 | bbmaj7 | ebmaj7 | am7b5 | d7 | gm7 | galt">
+                    <div class="track-meta mono"><span>Key of Gm</span><span>128 BPM</span></div>
+                    <h3>Autumn Leaves</h3>
+                    <div class="track-chords mono">Cm7 | F7 | Bbmaj7 | Ebmaj7 | Am7b5 | D7 | Gm7 | GAlt</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqFj0sPgjAQhP-K2TMHRdtqbwhIfCWmJlyMB4ocfBQPPC6E_-6gSRMkxtN0d76d3TaUkySvKiuTj3ZZUmcFOXRHLzJ4lCQn7tyhdE1yDIlJCqg-kET3siU568ojMA4FNXWhcTfW8QXJU0Mp4nwjkKcx4FCNen_NheIbap2Pv-rbwdMsFLPuUpvk9hWAhuKhRcIfCPMs4hmh2eAKzRS3SDA4Awm-taM_v4i8R9kDUIviveDcvgD281va" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqFj0sPgjAQhP-K2TMHRdtqbwhIfCWmJlyMB4ocfBQPPC6E_-6gSRMkxtN0d76d3TaUkySvKiuTj3ZZUmcFOXRHLzJ4lCQn7tyhdE1yDIlJCqg-kET3siU568ojMA4FNXWhcTfW8QXJU0Mp4nwjkKcx4FCNen_NheIbap2Pv-rbwdMsFLPuUpvk9hWAhuKhRcIfCPMs4hmh2eAKzRS3SDA4Awm-taM_v4i8R9kDUIviveDcvgD281va" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="billie&#x27;s bounce f f7 | bb7 | bm7b5 | f7 | bb7 | f7 | am7 | d7 ...">
+                    <div class="track-meta mono"><span>Key of F</span><span>160 BPM</span></div>
+                    <h3>Billie&#x27;s Bounce</h3>
+                    <div class="track-chords mono">F7 | Bb7 | Bm7b5 | F7 | Bb7 | F7 | Am7 | D7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNp9kE8LgkAQxb9KvEsXD7WVa3PTpLAIwqBLdNGEJDVotUv03Rv7Y23JnoY37-37DXtFAYKXZlmadFXHO1VFnMDCkbdTniWob_csxAFoyGMDqmW0AkkL-wVoIFiu6xjP4KU51hecO7PmVwcQb2MF2l4R19WSu6NH5YWlf8rH4Qg36-l60csWjS1De_7xcxmNtMQyLXgV2k3kDXDMAKcdYD7PzeUf_Pu1_7FVAirPVdLaM8t1zG_PxHjF1PxHvpuVWoC1VK14YcYLHb-73QFkiows" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNp9kE8LgkAQxb9KvEsXD7WVa3PTpLAIwqBLdNGEJDVotUv03Rv7Y23JnoY37-37DXtFAYKXZlmadFXHO1VFnMDCkbdTniWob_csxAFoyGMDqmW0AkkL-wVoIFiu6xjP4KU51hecO7PmVwcQb2MF2l4R19WSu6NH5YWlf8rH4Qg36-l60csWjS1De_7xcxmNtMQyLXgV2k3kDXDMAKcdYD7PzeUf_Pu1_7FVAirPVdLaM8t1zG_PxHjF1PxHvpuVWoC1VK14YcYLHb-73QFkiows" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="blue bossa cm cm9 | fm9 | dm7b5 | galt | cm9 | ebm7 | ab7 | dbmaj7 ...">
+                    <div class="track-meta mono"><span>Key of Cm</span><span>150 BPM</span></div>
+                    <h3>Blue Bossa</h3>
+                    <div class="track-chords mono">Cm9 | Fm9 | Dm7b5 | GAlt | Cm9 | Ebm7 | Ab7 | Dbmaj7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqtj08PwUAQxb-KvPMe9M92mVspgkikEhdx6NIDuiS2dRHf3dCk2pCenGbfm9--mbnjDMIgK9LO4GJtAoETG0PDjxzkyK7AbgryuaxBiqVesi-wn4NkwHIF8rgw5LlcmXLc1y8L2tyxe6f1OU6DegI31ovDuR9LPETZHre3I6O0LAG_AtiqIZMwyxsEa2VlHFREfQWbgvJrkf6cNtJGfQ2LZVgBoW72o4tRcTD7rKtNclTNg9ioR_z3Iv_nHS0B28cTgj1_eg" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqtj08PwUAQxb-KvPMe9M92mVspgkikEhdx6NIDuiS2dRHf3dCk2pCenGbfm9--mbnjDMIgK9LO4GJtAoETG0PDjxzkyK7AbgryuaxBiqVesi-wn4NkwHIF8rgw5LlcmXLc1y8L2tyxe6f1OU6DegI31ovDuR9LPETZHre3I6O0LAG_AtiqIZMwyxsEa2VlHFREfQWbgvJrkf6cNtJGfQ2LZVgBoW72o4tRcTD7rKtNclTNg9ioR_z3Iv_nHS0B28cTgj1_eg" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="satin doll c dm7 | g9 | dm7 | g9 | em7 | a9 | em7 | a7 ...">
+                    <div class="track-meta mono"><span>Key of C</span><span>132 BPM</span></div>
+                    <h3>Satin Doll</h3>
+                    <div class="track-chords mono">Dm7 | G9 | Dm7 | G9 | Em7 | A9 | Em7 | A7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNrtU01rwkAQ_SvlnRdqbLLJ7i26GrQUSgK9FA9u6sFiImj0IvnvHSnku5tKLh48Lbvvg5mdNxekkIjW2TZ9UvvdDgwZpPUyZogXkDYdH5DuiEG_Q3oMX6_0er1GRON0EuvK1kSzxgTER8jPC2KyVYlLfhqS8DPd37apG_IlcvaLB6IGq30iQqdAh6lnPWp_mNo1qf0utVOqVUtdN9d9em02mCbr74YDPYR8VjAmXQZRCWszXmn_uIHMDqdNN_GRgHtNwNzYfUVvN2fcdAp6ap2aszRQPi8r9Sr1Ob55FpW_UuLmSf5bXSTY7m4u-OuTH4t0J4vEn0WRrtYecBFy5Kv8B53u0EQ" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNrtU01rwkAQ_SvlnRdqbLLJ7i26GrQUSgK9FA9u6sFiImj0IvnvHSnku5tKLh48Lbvvg5mdNxekkIjW2TZ9UvvdDgwZpPUyZogXkDYdH5DuiEG_Q3oMX6_0er1GRON0EuvK1kSzxgTER8jPC2KyVYlLfhqS8DPd37apG_IlcvaLB6IGq30iQqdAh6lnPWp_mNo1qf0utVOqVUtdN9d9em02mCbr74YDPYR8VjAmXQZRCWszXmn_uIHMDqdNN_GRgHtNwNzYfUVvN2fcdAp6ap2aszRQPi8r9Sr1Ob55FpW_UuLmSf5bXSTY7m4u-OuTH4t0J4vEn0WRrtYecBFy5Kv8B53u0EQ" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="solar cm cm7 | gm7 | c7 | fmaj7 | fm7 | bb7 | ebmaj7 | ebm7 ...">
+                    <div class="track-meta mono"><span>Key of Cm</span><span>140 BPM</span></div>
+                    <h3>Solar</h3>
+                    <div class="track-chords mono">Cm7 | Gm7 | C7 | Fmaj7 | Fm7 | Bb7 | Ebmaj7 | Ebm7 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqFkEsLgkAUhf_LWc8izUfMzlLDIgiFNtHCMaGHD1BrI_73bmk-SnB17rnnzP1gSiTg8NLIz8Bwp3kV01CAS8qMIXDAFZIDuE5W7EkZzlvwuUzWo5pG6jSeapL0fnahBUkOfiwRfK7qdFaALxie5HfXRHe1DSpW5-tvrvRy1Wjz1TA203jw3I792w-AFv0D9gRgKbo8D8GL7BGOsyzRwZRxGFWagjxOM8QwrxlWm5vTDDPWhfoHEaqrdp9qRMWgQd7VUJ2qF0KXfoE" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqFkEsLgkAUhf_LWc8izUfMzlLDIgiFNtHCMaGHD1BrI_73bmk-SnB17rnnzP1gSiTg8NLIz8Bwp3kV01CAS8qMIXDAFZIDuE5W7EkZzlvwuUzWo5pG6jSeapL0fnahBUkOfiwRfK7qdFaALxie5HfXRHe1DSpW5-tvrvRy1Wjz1TA203jw3I792w-AFv0D9gRgKbo8D8GL7BGOsyzRwZRxGFWagjxOM8QwrxlWm5vTDDPWhfoHEaqrdp9qRMWgQd7VUJ2qF0KXfoE" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="i got rhythm bb bbmaj7 | gm9 | cm7 | f9 | dm7 | gm9 | cm7 | f9 ...">
+                    <div class="track-meta mono"><span>Key of Bb</span><span>180 BPM</span></div>
+                    <h3>I Got Rhythm</h3>
+                    <div class="track-chords mono">Bbmaj7 | Gm9 | Cm7 | F9 | Dm7 | Gm9 | Cm7 | F9 ...</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNrtUs0KgkAQfhWZs4esdHNvmSkWQSh0iQ5ZgRVbUBZE9O59pPifdeiWp9mZ72dnZvdOB-LkSPYxlNzgFgaCZNqjZPg4hMSVXkumlUO8izAjzpD6U0SZ1mPinTZSDzQN0Ylz0BQFvBNyqIJIfCY-v9Pq5S2WOwZ_nzj4V5QmKLiaRw85othCz-Pbg-6qCTwQrAhDPkpwK682jyKrNj-of3f5eUM8PF02lW18sQbDZ8VBclcN31ioOYpWbFfLenzRhsXq1pk16BZnLk_UvP2_vr0ZE3vVA9kVsNpPV1-vtlK4tHn4DJof-M8_cPF4At5Fwns" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNrtUs0KgkAQfhWZs4esdHNvmSkWQSh0iQ5ZgRVbUBZE9O59pPifdeiWp9mZ72dnZvdOB-LkSPYxlNzgFgaCZNqjZPg4hMSVXkumlUO8izAjzpD6U0SZ1mPinTZSDzQN0Ylz0BQFvBNyqIJIfCY-v9Pq5S2WOwZ_nzj4V5QmKLiaRw85othCz-Pbg-6qCTwQrAhDPkpwK682jyKrNj-of3f5eUM8PF02lW18sQbDZ8VBclcN31ioOYpWbFfLenzRhsXq1pk16BZnLk_UvP2_vr0ZE3vVA9kVsNpPV1-vtlK4tHn4DJof-M8_cPF4At5Fwns" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="ii-v-i in a a bm7 | e7 | amaj7">
+                    <div class="track-meta mono"><span>Key of A</span><span>136 BPM</span></div>
+                    <h3>ii-V-I in A</h3>
+                    <div class="track-chords mono">Bm7 | E7 | Amaj7</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqNjUsLgkAUhf_KcNYjZJZTdzeRCwtBDNxECx8txnCEHNqI_71rSqsWrS7n8Z07wIJgjJd7sTBWaEg82JmuA_lBKFHFoI1EmYKURH0GBWuWF445LeNF56z9Fdd70HVAxSuHVvFO-cH7SYvE2O4p0rt1heusqTh-ccC2ysITRjmD0Z_csWv32faL6bZoFnI3k1okRfPzIzezMMJ4G99KP0Tp" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqNjUsLgkAUhf_KcNYjZJZTdzeRCwtBDNxECx8txnCEHNqI_71rSqsWrS7n8Z07wIJgjJd7sTBWaEg82JmuA_lBKFHFoI1EmYKURH0GBWuWF445LeNF56z9Fdd70HVAxSuHVvFO-cH7SYvE2O4p0rt1heusqTh-ccC2ysITRjmD0Z_csWv32faL6bZoFnI3k1okRfPzIzezMMJ4G99KP0Tp" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="ii-v-i in c c dm7 | galt | cmaj7">
+                    <div class="track-meta mono"><span>Key of C</span><span>120 BPM</span></div>
+                    <h3>ii-V-I in C</h3>
+                    <div class="track-chords mono">Dm7 | GAlt | Cmaj7</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqrVspTslLKzNQN0_VUyMxTcFbSUUr2VLIyAVJhSlbmBjpKSQFAWkcpxVvJytgIyA1WsjI0A9KeUD5QmaEhUF1ysZJVdLVSMtA8l1xzoDlJYGPKgHzfzDzzIFMvpVodiLy7Y04JigIg37zYNMgMrsI5NzELaoYF1AygANiM2FoAj8otFA" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqrVspTslLKzNQN0_VUyMxTcFbSUUr2VLIyAVJhSlbmBjpKSQFAWkcpxVvJytgIyA1WsjI0A9KeUD5QmaEhUF1ysZJVdLVSMtA8l1xzoDlJYGPKgHzfzDzzIFMvpVodiLy7Y04JigIg37zYNMgMrsI5NzELaoYF1AygANiM2FoAj8otFA" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="minor ii-v-i in dm c em7b5 | aalt | dm9">
+                    <div class="track-meta mono"><span>Key of C</span><span>120 BPM</span></div>
+                    <h3>Minor ii-V-i in Dm</h3>
+                    <div class="track-chords mono">Em7b5 | AAlt | Dm9</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNpVjUELgkAQRv_K8p1XaCt3c27CdpAIwsBLdEi7DOgKGl3E_97YhtDp4w2PNxMCCGcO_aCYkyphxUH5DhpNAdrLVCC70agvIKfxPIF2W8EryFjZ4seiGSNeM4JuExrJHjtXp1Kqv6F3fCSnMsWso5Ln7evPEHZjWtrV8F0WhYPGuLDy_cCPgLWYLb37_AFikTPD" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNpVjUELgkAQRv_K8p1XaCt3c27CdpAIwsBLdEi7DOgKGl3E_97YhtDp4w2PNxMCCGcO_aCYkyphxUH5DhpNAdrLVCC70agvIKfxPIF2W8EryFjZ4seiGSNeM4JuExrJHjtXp1Kqv6F3fCSnMsWso5Ln7evPEHZjWtrV8F0WhYPGuLDy_cCPgLWYLb37_AFikTPD" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+                <article class="track-card" data-search="i-vi-ii-v bb bb bb6 | gm7 | cm7 | f7">
+                    <div class="track-meta mono"><span>Key of Bb</span><span>160 BPM</span></div>
+                    <h3>I-vi-ii-V Bb</h3>
+                    <div class="track-chords mono">Bb6 | Gm7 | Cm7 | F7</div>
+                    <div class="store-row">
+                        <a href="guitarstudio/?mix=eNqrVspTslLy1C3L1M3M1A1TcEpS0lHKBgqBGSVKVoZmBjpKyZ5KViZAKkzJCsRNClCyMtdRSvFWsjI2AnKDQcqAtCeUD1RmaAjSVqxkFV2tlAw2zgxoXhLYmDIg3zcxyyzILFipVgci755rjiqfmWceZOoFl3fGJm-GkHdDlXbJz7UMMlWqja0FAMlENtk" class="mini-btn">🎛️ Guitar Studio</a>
+                        <a href="guitarsolo/?mix=eNqrVspTslLy1C3L1M3M1A1TcEpS0lHKBgqBGSVKVoZmBjpKyZ5KViZAKkzJCsRNClCyMtdRSvFWsjI2AnKDQcqAtCeUD1RmaAjSVqxkFV2tlAw2zgxoXhLYmDIg3zcxyyzILFipVgci755rjiqfmWceZOoFl3fGJm-GkHdDlXbJz7UMMlWqja0FAMlENtk" class="mini-btn">🎸 Guitar Solo</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Submit a Track -->
+        <section style="padding: 36px 0;">
+            <div class="submit-bar">
+                <p>
+                    <strong>Have a backing track worth sharing?</strong> Tap <em>Share</em> in Guitar Studio or Guitar Solo and email the link to <a href="mailto:guitarly.app@gmail.com?subject=Community%20Jam%20Track%20Submission" style="color: var(--teal); font-weight: 600;">guitarly.app@gmail.com</a> — favorites get added here for other guitarists to play along with.
+                </p>
+                <a href="mailto:guitarly.app@gmail.com?subject=Community%20Jam%20Track%20Submission&body=Track%20name%3A%20%0AStyle%20%2F%20notes%3A%20%0AShared%20track%20link%3A%20" class="btn-secondary">✉️ Send a Track</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>&copy; 2026 Guitarists Collaboration</p>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chord-identifier.html">Chord Finder</a></li>
+                <li><a href="guitarpractice/">Guitar Practice</a></li>
+                <li><a href="guitarstudio/">Guitar Studio</a></li>
+                <li><a href="guitarsolo/">Guitar Solo</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const input = document.getElementById('track-search');
+            const sections = Array.from(document.querySelectorAll('.track-section'));
+            const emptyState = document.getElementById('empty-state');
+            if (!input) return;
+
+            input.addEventListener('input', () => {
+                const q = input.value.trim().toLowerCase();
+                let visibleTotal = 0;
+                sections.forEach(sec => {
+                    const cards = Array.from(sec.querySelectorAll('.track-card'));
+                    let secVisible = 0;
+                    cards.forEach(card => {
+                        const match = !q || (card.dataset.search || '').includes(q);
+                        card.style.display = match ? '' : 'none';
+                        if (match) secVisible++;
+                    });
+                    sec.style.display = secVisible > 0 ? '' : 'none';
+                    visibleTotal += secVisible;
+                });
+                if (emptyState) emptyState.style.display = visibleTotal === 0 ? 'block' : 'none';
+            });
+        })();
+    </script>
+</body>
+</html>
