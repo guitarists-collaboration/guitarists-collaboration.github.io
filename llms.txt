@@ -4,7 +4,7 @@
 
 ## Featured Apps
 
-- [Guitar Practice: Improvisation](https://guitarists-collaboration.github.io/guitarpractice/): Guided guitar improvisation and theory trainer with 4 structured courses, 28 play-along lessons, 216+ interactive sessions, a live animated 24-fret fretboard, backing band mixer, built-in lead pedalboard (Octaver, Compressor, Stereo Echo), CAGED pentatonics, blues, all 7 modes (3-notes-per-string), and 28 interactive quizzes. Free to start with a one-time Pro upgrade (no subscription).
+- [Guitar Practice: Improvisation](https://guitarists-collaboration.github.io/guitarpractice/): Guided guitar improvisation and theory trainer with 5 structured courses, 36 play-along lessons, 290 interactive sessions, a live animated 24-fret fretboard, backing band mixer, built-in lead pedalboard (Octaver, Compressor, Stereo Echo), CAGED pentatonics, blues, all 7 modes (3-notes-per-string), Jazz Guitar (ii–V–I, Jazz Blues, enclosures, Bossa Nova, altered dominants), and 36 interactive quizzes. Free to start with a one-time Pro upgrade (no subscription).
   - iOS / iPadOS (App Store): https://apps.apple.com/app/id6834034307
   - Android (Google Play): https://play.google.com/store/apps/details?id=g9.smt.guitarly.practice
 - [Guitar Studio](https://guitarists-collaboration.github.io/guitarstudio/): Interactive backing track partner with a built-in precision chromatic microphone tuner, virtual rhythm band, dual-rhythm panning, studio mixer, 24-fret chord/scale visualizer, AI quick chord import, and cross-app track sharing.
